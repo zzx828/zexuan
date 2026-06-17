@@ -1,0 +1,1439 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>赵泽玄 ZhaoZexuan — 新闻学 · 纪录片 · 影像创作</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --surface: #111111;
+            --surface2: #1a1a1a;
+            --text: #e8e4df;
+            --text-muted: #888888;
+            --accent: #c9a96e;
+            --accent2: #e8c98a;
+            --warm: #b5651d;
+            --border: rgba(201,169,110,0.18);
+            --radius: 4px;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior:smooth; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', 'PingFang SC', sans-serif;
+            -webkit-font-smoothing:antialiased;
+            overflow-x:hidden;
+        }
+        em { font-family:'Noto Serif SC',serif; font-style:normal; }
+
+        /* ====== CURSOR ====== */
+        .cursor-dot {
+            width:6px; height:6px;
+            background:var(--accent);
+            border-radius:50%;
+            position:fixed;
+            pointer-events:none;
+            z-index:9999;
+            transition:transform .15s;
+            mix-blend-mode:difference;
+        }
+        .cursor-ring {
+            width:32px; height:32px;
+            border:1px solid var(--accent);
+            border-radius:50%;
+            position:fixed;
+            pointer-events:none;
+            z-index:9998;
+            transition:transform .4s, opacity .4s;
+            opacity:.5;
+        }
+
+        /* ====== CUSTOM SCROLLBAR ====== */
+        ::-webkit-scrollbar { width:4px; }
+        ::-webkit-scrollbar-track { background:var(--bg); }
+        ::-webkit-scrollbar-thumb { background:var(--accent); border-radius:2px; }
+
+        /* ====== NAV ====== */
+        nav {
+            position:fixed;
+            top:0; left:0; right:0;
+            z-index:100;
+            padding:0 48px;
+            height:72px;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            transition:background .4s, backdrop-filter .4s;
+        }
+        nav.scrolled {
+            background:rgba(10,10,10,.85);
+            backdrop-filter:blur(20px);
+            border-bottom:1px solid var(--border);
+        }
+        .nav-logo {
+            font-family:'Noto Serif SC',serif;
+            font-size:1.1rem;
+            letter-spacing:.08em;
+            color:var(--accent);
+            font-weight:600;
+            text-decoration:none;
+        }
+        .nav-logo span { color:var(--text-muted); font-weight:300; margin-left:8px; font-size:.85rem; }
+        nav ul {
+            display:flex;
+            list-style:none;
+            gap:36px;
+        }
+        nav a {
+            text-decoration:none;
+            color:var(--text-muted);
+            font-size:.8rem;
+            letter-spacing:.12em;
+            text-transform:uppercase;
+            transition:color .3s;
+            font-weight:400;
+        }
+        nav a:hover, nav a.active { color:var(--accent); }
+
+        /* ====== HERO ====== */
+        .hero {
+            position:relative;
+            height:100vh;
+            display:flex;
+            align-items:flex-end;
+            padding:0 80px 80px;
+            overflow:hidden;
+        }
+        .hero-bg {
+            position:absolute;
+            inset:0;
+            background:
+                linear-gradient(to bottom, rgba(10,10,10,.3) 0%, rgba(10,10,10,.1) 40%, rgba(10,10,10,.85) 80%, var(--bg) 100%),
+                url('images/hero-bg.jpg') center/cover no-repeat;
+            filter:contrast(1.05) brightness(.9);
+        }
+        .hero-grain {
+            position:absolute;
+            inset:0;
+            background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.04'/%3E%3C/svg%3E");
+            pointer-events:none;
+            opacity:.6;
+        }
+        .hero-content {
+            position:relative;
+            z-index:2;
+            max-width:800px;
+        }
+        .hero-tag {
+            display:inline-block;
+            font-size:.7rem;
+            letter-spacing:.2em;
+            text-transform:uppercase;
+            color:var(--accent);
+            border:1px solid var(--border);
+            padding:6px 16px;
+            border-radius:40px;
+            margin-bottom:24px;
+            opacity:0;
+            animation: fadeUp .8s .3s forwards;
+        }
+        .hero-name {
+            font-family:'Noto Serif SC',serif;
+            font-size:clamp(3.5rem,8vw,6rem);
+            font-weight:700;
+            line-height:1.05;
+            letter-spacing:-.01em;
+            margin-bottom:16px;
+            opacity:0;
+            animation: fadeUp .8s .5s forwards;
+        }
+        .hero-sub {
+            font-size:clamp(1rem,2vw,1.25rem);
+            color:var(--text-muted);
+            font-weight:300;
+            line-height:1.6;
+            margin-bottom:40px;
+            max-width:560px;
+            opacity:0;
+            animation: fadeUp .8s .7s forwards;
+        }
+        .hero-tags {
+            display:flex;
+            flex-wrap:wrap;
+            gap:10px;
+            opacity:0;
+            animation: fadeUp .8s .9s forwards;
+        }
+        .hero-tags span {
+            font-size:.72rem;
+            letter-spacing:.1em;
+            padding:5px 14px;
+            border:1px solid var(--border);
+            color:var(--text-muted);
+            border-radius:40px;
+        }
+        .hero-scroll {
+            position:absolute;
+            bottom:40px;
+            right:80px;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            gap:8px;
+            opacity:0;
+            animation: fadeUp .8s 1.2s forwards;
+        }
+        .hero-scroll span {
+            font-size:.65rem;
+            letter-spacing:.15em;
+            text-transform:uppercase;
+            color:var(--text-muted);
+            writing-mode:vertical-rl;
+        }
+        .scroll-line {
+            width:1px;
+            height:60px;
+            background:linear-gradient(to bottom, var(--accent), transparent);
+            animation: scrollPulse 2s infinite;
+        }
+        @keyframes scrollPulse {
+            0%,100% { opacity:.3; transform:scaleY(1); }
+            50% { opacity:1; transform:scaleY(1.2); }
+        }
+
+        /* ====== SECTIONS ====== */
+        section { padding:120px 80px; }
+        .section-label {
+            font-size:.7rem;
+            letter-spacing:.2em;
+            text-transform:uppercase;
+            color:var(--accent);
+            margin-bottom:12px;
+        }
+        .section-title {
+            font-family:'Noto Serif SC',serif;
+            font-size:clamp(2rem,4vw,3rem);
+            font-weight:600;
+            line-height:1.2;
+            margin-bottom:16px;
+        }
+        .section-sub {
+            color:var(--text-muted);
+            font-size:.95rem;
+            max-width:480px;
+            line-height:1.7;
+        }
+        .divider {
+            width:48px;
+            height:1px;
+            background:var(--accent);
+            margin:24px 0;
+        }
+
+        /* ====== ABOUT ====== */
+        #about { background:var(--bg); }
+        .about-grid {
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:80px;
+            align-items:start;
+            margin-top:60px;
+        }
+        .about-left .about-photo-wrap {
+            margin-bottom:36px;
+        }
+        .about-photo-grid {
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:12px;
+            max-width:360px;
+            margin:0 auto;
+        }
+        .about-photo-grid .about-portrait {
+            width:100%;
+            aspect-ratio:3/4;
+            object-fit:cover;
+            border-radius:8px;
+            border:2px solid var(--accent);
+            box-shadow:0 8px 32px rgba(201,169,110,.25);
+            transition:transform .3s ease, box-shadow .3s ease;
+        }
+        .about-photo-grid .about-portrait:hover {
+            transform:scale(1.03);
+            box-shadow:0 12px 40px rgba(201,169,110,.35);
+        }
+        .about-left .stat-row {
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:1px;
+            background:var(--border);
+            border:1px solid var(--border);
+            border-radius:var(--radius);
+            overflow:hidden;
+            margin-bottom:48px;
+        }
+        .stat-item {
+            background:var(--surface);
+            padding:28px 24px;
+            text-align:center;
+        }
+        .stat-num {
+            font-family:'Noto Serif SC',serif;
+            font-size:2.2rem;
+            font-weight:700;
+            color:var(--accent);
+            line-height:1;
+        }
+        .stat-label {
+            font-size:.72rem;
+            letter-spacing:.1em;
+            color:var(--text-muted);
+            margin-top:8px;
+            text-transform:uppercase;
+        }
+        .edu-item {
+            padding:20px 0;
+            border-bottom:1px solid var(--border);
+        }
+        .edu-school {
+            font-family:'Noto Serif SC',serif;
+            font-size:1rem;
+            font-weight:600;
+            margin-bottom:4px;
+        }
+        .edu-meta {
+            font-size:.8rem;
+            color:var(--text-muted);
+            letter-spacing:.05em;
+        }
+        .edu-courses {
+            display:flex;
+            flex-wrap:wrap;
+            gap:8px;
+            margin-top:12px;
+        }
+        .edu-courses span {
+            font-size:.7rem;
+            padding:4px 12px;
+            background:var(--surface2);
+            border:1px solid var(--border);
+            border-radius:40px;
+            color:var(--text-muted);
+        }
+        .about-right { position:relative; }
+        .about-quote {
+            font-family:'Noto Serif SC',serif;
+            font-size:1.15rem;
+            line-height:1.9;
+            color:var(--text-muted);
+            font-weight:300;
+            border-left:2px solid var(--accent);
+            padding-left:24px;
+            margin-bottom:40px;
+        }
+        .about-quote cite {
+            display:block;
+            font-size:.8rem;
+            color:var(--accent);
+            font-style:normal;
+            margin-top:12px;
+            letter-spacing:.05em;
+        }
+        .about-tags { display:flex; flex-wrap:wrap; gap:10px; }
+        .about-tags span {
+            font-size:.75rem;
+            padding:8px 18px;
+            border:1px solid var(--border);
+            border-radius:40px;
+            color:var(--text-muted);
+            transition:all .3s;
+        }
+        .about-tags span:hover { border-color:var(--accent); color:var(--accent); }
+
+        /* ====== EXPERIENCE ====== */
+        #experience {
+            background:
+                linear-gradient(to bottom, rgba(10,10,10,.85) 0%, rgba(10,10,10,.6) 50%, rgba(10,10,10,.85) 100%),
+                url('images/experience-bg.jpg') center/cover fixed no-repeat;
+        }
+        .exp-list { margin-top:60px; }
+        .exp-item {
+            display:grid;
+            grid-template-columns:220px 1fr;
+            gap:60px;
+            padding:48px 0;
+            border-bottom:1px solid var(--border);
+            align-items:start;
+        }
+        .exp-meta {}
+        .exp-period {
+            font-size:.72rem;
+            letter-spacing:.1em;
+            text-transform:uppercase;
+            color:var(--accent);
+            margin-bottom:8px;
+        }
+        .exp-company {
+            font-size:.85rem;
+            color:var(--text-muted);
+        }
+        .exp-body {}
+        .exp-title {
+            font-family:'Noto Serif SC',serif;
+            font-size:1.6rem;
+            font-weight:600;
+            margin-bottom:14px;
+        }
+        .exp-desc {
+            font-size:1.05rem;
+            color:var(--text-muted);
+            line-height:1.9;
+            margin-bottom:18px;
+        }
+        .exp-highlight {
+            display:flex;
+            flex-wrap:wrap;
+            gap:8px;
+        }
+        .exp-highlight span {
+            font-size:.72rem;
+            padding:5px 14px;
+            background:rgba(201,169,110,.1);
+            border:1px solid var(--border);
+            border-radius:40px;
+            color:var(--accent);
+        }
+
+        /* ====== AWARDS ====== */
+        #awards {
+            background:
+                linear-gradient(to bottom, rgba(10,10,10,.88) 0%, rgba(10,10,10,.65) 50%, rgba(10,10,10,.88) 100%),
+                url('images/awards-bg.jpg') center/cover fixed no-repeat;
+        }
+        .awards-grid {
+            display:grid;
+            grid-template-columns:repeat(auto-fill,minmax(340px,1fr));
+            gap:2px;
+            margin-top:60px;
+            background:var(--border);
+            border:1px solid var(--border);
+            border-radius:var(--radius);
+            overflow:hidden;
+        }
+        .award-item {
+            background:var(--surface);
+            padding:28px 28px;
+            transition:background .3s;
+        }
+        .award-item:hover { background:var(--surface2); }
+        .award-rank {
+            font-size:.65rem;
+            letter-spacing:.15em;
+            text-transform:uppercase;
+            color:var(--accent);
+            margin-bottom:8px;
+        }
+        .award-name {
+            font-family:'Noto Serif SC',serif;
+            font-size:1rem;
+            font-weight:600;
+            line-height:1.4;
+            margin-bottom:8px;
+        }
+        .award-org {
+            font-size:.78rem;
+            color:var(--text-muted);
+        }
+
+        /* ====== CERTIFICATE GALLERY ====== */
+        .cert-section-label {
+            font-size:.7rem;
+            letter-spacing:.2em;
+            text-transform:uppercase;
+            color:var(--accent);
+            text-align:center;
+            margin-top:60px;
+            margin-bottom:24px;
+        }
+        .cert-gallery {
+            display:grid;
+            grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+            gap:12px;
+        }
+        .cert-item {
+            position:relative;
+            border-radius:12px;
+            overflow:hidden;
+            cursor:pointer;
+            aspect-ratio:3/4;
+            background:var(--surface2);
+            transition:transform .4s cubic-bezier(.25,.46,.45,.94), box-shadow .4s;
+        }
+        .cert-item:hover {
+            transform:translateY(-4px) scale(1.02);
+            box-shadow:0 12px 32px rgba(0,0,0,.5);
+        }
+        .cert-item img {
+            width:100%;
+            height:100%;
+            object-fit:cover;
+            display:block;
+            transition:transform .6s;
+        }
+        .cert-item:hover img {
+            transform:scale(1.08);
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display:none;
+            position:fixed;
+            top:0; left:0; right:0; bottom:0;
+            z-index:9999;
+            background:rgba(0,0,0,.92);
+            backdrop-filter:blur(12px);
+            justify-content:center;
+            align-items:center;
+            padding:40px;
+            opacity:0;
+            transition:opacity .3s;
+        }
+        .lightbox.active {
+            display:flex;
+            opacity:1;
+        }
+        .lightbox img {
+            max-width:90%;
+            max-height:90vh;
+            object-fit:contain;
+            border-radius:8px;
+            box-shadow:0 20px 60px rgba(0,0,0,.6);
+        }
+        .lightbox-close {
+            position:absolute;
+            top:24px; right:32px;
+            color:#fff;
+            font-size:2rem;
+            cursor:pointer;
+            width:48px; height:48px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            background:rgba(255,255,255,.1);
+            border-radius:50%;
+            transition:background .2s;
+            border:none;
+        }
+        .lightbox-close:hover { background:rgba(255,255,255,.25); }
+        .lightbox-nav {
+            position:absolute;
+            top:50%;
+            transform:translateY(-50%);
+            color:#fff;
+            font-size:2rem;
+            cursor:pointer;
+            width:48px; height:48px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            background:rgba(255,255,255,.1);
+            border-radius:50%;
+            transition:background .2s;
+            border:none;
+        }
+        .lightbox-nav:hover { background:rgba(255,255,255,.25); }
+        .lightbox-prev { left:24px; }
+        .lightbox-next { right:24px; }
+        .lightbox-counter {
+            position:absolute;
+            bottom:24px;
+            left:50%;
+            transform:translateX(-50%);
+            color:rgba(255,255,255,.6);
+            font-size:.85rem;
+            letter-spacing:.1em;
+        }
+
+        /* ====== SKILLS ====== */
+        #skills { background:var(--surface); }
+        .skills-grid {
+            display:grid;
+            grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+            gap:2px;
+            margin-top:60px;
+            background:var(--border);
+            border:1px solid var(--border);
+            border-radius:var(--radius);
+            overflow:hidden;
+        }
+        .skill-item {
+            background:var(--surface);
+            padding:32px 28px;
+            transition:background .3s;
+        }
+        .skill-item:hover { background:var(--surface2); }
+        .skill-icon {
+            font-size:2rem;
+            margin-bottom:16px;
+            display:block;
+        }
+        .skill-name {
+            font-family:'Noto Serif SC',serif;
+            font-size:1.05rem;
+            font-weight:600;
+            margin-bottom:8px;
+        }
+        .skill-desc {
+            font-size:.85rem;
+            color:var(--text-muted);
+            line-height:1.7;
+        }
+
+        /* ====== WORKS ====== */
+        #works { background:var(--bg); }
+        .works-grid {
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:2px;
+            margin-top:60px;
+            background:var(--border);
+        }
+        .work-item {
+            position:relative;
+            overflow:hidden;
+            aspect-ratio:16/9;
+            background:var(--surface);
+            cursor:pointer;
+            group:true;
+        }
+        .work-item:first-child {
+            grid-column:span 2;
+            aspect-ratio:16/7;
+        }
+        .work-img {
+            width:100%; height:100%;
+            object-fit:cover;
+            transition:transform .6s, filter .6s;
+            filter:brightness(.75) saturate(.9);
+        }
+        .work-item:hover .work-img {
+            transform:scale(1.04);
+            filter:brightness(.55) saturate(1);
+        }
+        .work-overlay {
+            position:absolute;
+            inset:0;
+            background:linear-gradient(to top, rgba(10,10,10,.9) 0%, transparent 60%);
+            display:flex;
+            flex-direction:column;
+            justify-content:flex-end;
+            padding:32px;
+            opacity:0;
+            transition:opacity .4s;
+        }
+        .work-item:hover .work-overlay { opacity:1; }
+        .work-type {
+            font-size:.65rem;
+            letter-spacing:.15em;
+            text-transform:uppercase;
+            color:var(--accent);
+            margin-bottom:8px;
+        }
+        .work-title {
+            font-family:'Noto Serif SC',serif;
+            font-size:1.2rem;
+            font-weight:600;
+            margin-bottom:6px;
+        }
+        .work-sub {
+            font-size:.8rem;
+            color:var(--text-muted);
+        }
+        .work-arrow {
+            position:absolute;
+            top:24px; right:24px;
+            width:36px; height:36px;
+            border:1px solid var(--border);
+            border-radius:50%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:.8rem;
+            color:var(--accent);
+            opacity:0;
+            transition:opacity .3s, transform .3s;
+        }
+        .work-item:hover .work-arrow { opacity:1; transform:rotate(-45deg); }
+        .work-link {
+            display:inline-flex;
+            align-items:center;
+            gap:8px;
+            margin-top:14px;
+            font-size:.75rem;
+            letter-spacing:.1em;
+            color:var(--accent);
+            text-decoration:none;
+            text-transform:uppercase;
+            border-bottom:1px solid var(--border);
+            padding-bottom:4px;
+            transition:border-color .3s;
+        }
+        .work-link:hover { border-color:var(--accent); }
+
+        /* ====== CONTACT ====== */
+        #contact { background:var(--surface); text-align:center; }
+        .contact-title {
+            font-family:'Noto Serif SC',serif;
+            font-size:clamp(2rem,5vw,3.5rem);
+            font-weight:700;
+            margin-bottom:20px;
+        }
+        .contact-sub {
+            color:var(--text-muted);
+            font-size:1.15rem;
+            margin-bottom:60px;
+        }
+        .contact-methods {
+            display:flex;
+            justify-content:center;
+            gap:2px;
+            margin-bottom:60px;
+            background:var(--border);
+            border:1px solid var(--border);
+            border-radius:var(--radius);
+            overflow:hidden;
+        }
+        .contact-method {
+            flex:1;
+            max-width:280px;
+            background:var(--surface);
+            padding:32px 24px;
+            transition:background .3s;
+        }
+        .contact-method:hover { background:var(--surface2); }
+        .contact-method-icon { font-size:1.6rem; margin-bottom:12px; }
+        .contact-method-label {
+            font-size:.65rem;
+            letter-spacing:.15em;
+            text-transform:uppercase;
+            color:var(--text-muted);
+            margin-bottom:8px;
+        }
+        .contact-method-value {
+            font-size:.9rem;
+            color:var(--text);
+        }
+        .contact-cta {
+            display:inline-flex;
+            align-items:center;
+            gap:12px;
+            padding:16px 48px;
+            background:var(--accent);
+            color:#0a0a0a;
+            font-weight:600;
+            font-size:.85rem;
+            letter-spacing:.1em;
+            text-decoration:none;
+            border-radius:40px;
+            text-transform:uppercase;
+            transition:all .3s;
+        }
+        .contact-cta:hover { background:var(--accent2); transform:translateY(-2px); box-shadow:0 8px 30px rgba(201,169,110,.3); }
+
+        /* ====== DOUYIN ====== */
+        #douyin {
+            background:
+                linear-gradient(to bottom, rgba(10,10,10,.85) 0%, rgba(10,10,10,.7) 50%, rgba(10,10,10,.85) 100%),
+                url('images/douyin-bg.jpg') center/cover fixed no-repeat;
+        }
+        .douyin-grid {
+            display:grid;
+            grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+            gap:2px;
+            background:var(--border);
+            border:1px solid var(--border);
+            border-radius:var(--radius);
+            overflow:hidden;
+            margin-bottom:40px;
+        }
+        .douyin-item {
+            display:flex;
+            align-items:center;
+            gap:16px;
+            background:var(--bg);
+            padding:20px 24px;
+            text-decoration:none;
+            transition:background .3s;
+        }
+        .douyin-item:hover { background:var(--surface2); }
+        .douyin-thumb {
+            font-size:1.8rem;
+            flex-shrink:0;
+            width:48px; height:48px;
+            display:flex; align-items:center; justify-content:center;
+            background:var(--surface2);
+            border-radius:var(--radius);
+        }
+        .douyin-info { flex:1; min-width:0; }
+        .douyin-title {
+            font-family:'Noto Serif SC',serif;
+            font-size:.95rem;
+            font-weight:600;
+            color:var(--text);
+            margin-bottom:4px;
+            white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+        }
+        .douyin-sub { font-size:.75rem; color:var(--text-muted); }
+        .douyin-arrow {
+            font-size:1rem;
+            color:var(--accent);
+            flex-shrink:0;
+            transition:transform .3s;
+        }
+        .douyin-item:hover .douyin-arrow { transform:translate(3px,-3px); }
+        .douyin-footer { text-align:center; }
+        .douyin-portal-link {
+            display:inline-flex;
+            align-items:center;
+            gap:8px;
+            font-size:.8rem;
+            letter-spacing:.1em;
+            color:var(--accent);
+            text-decoration:none;
+            border-bottom:1px solid var(--border);
+            padding-bottom:4px;
+            transition:border-color .3s;
+        }
+        .douyin-portal-link:hover { border-color:var(--accent); }
+
+        /* ====== RESUME DOWNLOAD ====== */
+        .resume-download {
+            display:flex;
+            justify-content:center;
+            gap:16px;
+            margin-top:32px;
+            flex-wrap:wrap;
+        }
+        .resume-btn {
+            display:inline-flex;
+            align-items:center;
+            gap:8px;
+            padding:14px 32px;
+            border:1px solid var(--border);
+            border-radius:40px;
+            font-size:1.1rem;
+            color:var(--text-muted);
+            text-decoration:none;
+            transition:all .3s;
+        }
+        .resume-btn:hover {
+            border-color:var(--accent);
+            color:var(--accent);
+            transform:translateY(-2px);
+        }
+
+        /* ====== FOOTER ====== */
+        footer {
+            background:var(--bg);
+            padding:32px 80px;
+            border-top:1px solid var(--border);
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+        .footer-left {
+            font-size:.75rem;
+            color:var(--text-muted);
+        }
+        .footer-left strong { color:var(--accent); font-weight:500; }
+        .footer-right {
+            font-size:.7rem;
+            letter-spacing:.1em;
+            color:var(--text-muted);
+        }
+
+        /* ====== ANIMATIONS ====== */
+        @keyframes fadeUp {
+            from { opacity:0; transform:translateY(24px); }
+            to { opacity:1; transform:translateY(0); }
+        }
+        .reveal {
+            opacity:0;
+            transform:translateY(30px);
+            transition:opacity .7s, transform .7s;
+        }
+        .reveal.visible {
+            opacity:1;
+            transform:translateY(0);
+        }
+
+        /* ====== RESPONSIVE ====== */
+        @media (max-width:1024px) {
+            section { padding:80px 40px; }
+            nav { padding:0 40px; }
+            .hero { padding:0 40px 60px; }
+            .hero-scroll { right:40px; }
+            footer { padding:32px 40px; }
+        }
+        @media (max-width:768px) {
+            section { padding:80px 24px; }
+            nav { padding:0 24px; }
+            nav ul { display:none; }
+            .hero { padding:0 24px 60px; }
+            .hero-scroll { display:none; }
+            .about-grid { grid-template-columns:1fr; gap:48px; }
+            .exp-item { grid-template-columns:1fr; gap:16px; }
+            .works-grid { grid-template-columns:1fr; }
+            .work-item:first-child { grid-column:span 1; aspect-ratio:16/10; }
+            .work-overlay { opacity:1; }
+            .contact-methods { flex-direction:column; align-items:center; }
+            .contact-method { max-width:100%; width:100%; }
+            footer { flex-direction:column; gap:12px; text-align:center; padding:32px 24px; }
+        }
+        /* Personal Photos */
+        .photos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 48px;
+        }
+        .photo-item {
+            position: relative;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        .photo-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(212, 175, 55, 0.2);
+        }
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .photo-item:hover img {
+            transform: scale(1.05);
+        }
+        @media (max-width:768px) {
+            .photos-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor-dot" id="cd"></div>
+<div class="cursor-ring" id="cr"></div>
+
+<!-- NAV -->
+<nav id="nav">
+    <a href="#home" class="nav-logo">Zhao Zexuan <span>新闻学</span></a>
+    <ul>
+        <li><a href="#about">关于我</a></li>
+        <li><a href="#experience">经历</a></li>
+        <li><a href="#works">作品</a></li>
+        <li><a href="#douyin">抖音</a></li>
+        <li><a href="#awards">荣誉</a></li>
+        <li><a href="#contact">联系</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grain"></div>
+    <div class="hero-content">
+        <div class="hero-tag">2026 届 · 新闻学本科 · 南昌航空大学科技学院</div>
+        <h1 class="hero-name">赵泽玄</h1>
+        <p class="hero-sub">用镜头叙事，以纪录片见证。<br>融合传统新闻素养与 AI 工具，探索影像创作边界。</p>
+        <div class="hero-tags">
+            <span>🎬 纪录片制作</span>
+            <span>📷 摄影摄像</span>
+            <span>🤖 AI 影像创作</span>
+            <span>🎥 MCN 达人运营</span>
+        </div>
+    </div>
+    <div class="hero-scroll">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="section-label">About</div>
+    <h2 class="section-title">关于我</h2>
+    <div class="divider"></div>
+    <div class="about-grid">
+        <div class="about-left reveal">
+            <div class="about-photo-wrap reveal">
+                <div class="about-photo-grid">
+                    <img src="images/portrait-1.jpg" alt="赵泽玄 个人照片" class="about-portrait">
+                    <img src="images/portrait-2.jpg" alt="赵泽玄 个人照片" class="about-portrait">
+                    <img src="images/portrait-3.jpg" alt="赵泽玄 个人照片" class="about-portrait">
+                    <img src="images/portrait-4.jpg" alt="赵泽玄 个人照片" class="about-portrait">
+                </div>
+            </div>
+            <div class="key-highlights" style="margin-bottom: 48px; text-align: center;">
+                <div style="display: inline-block; padding: 16px 24px; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); margin: 8px;">
+                    <div style="font-family: 'Noto Serif SC', serif; font-size: 1.8rem; font-weight: 700; color: var(--accent);">2项</div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.1em; margin-top: 4px;">国家级赛事奖项</div>
+                </div>
+                <div style="display: inline-block; padding: 16px 24px; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); margin: 8px;">
+                    <div style="font-family: 'Noto Serif SC', serif; font-size: 1.8rem; font-weight: 700; color: var(--accent);">多个</div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.1em; margin-top: 4px;">百万账号一年制作经验</div>
+                </div>
+                <div style="display: inline-block; padding: 16px 24px; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); margin: 8px;">
+                    <div style="font-family: 'Noto Serif SC', serif; font-size: 1.4rem; font-weight: 700; color: var(--accent);">全流程</div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.1em; margin-top: 4px;">精通搭建拍摄后期工作流</div>
+                </div>
+            </div>
+            <div class="stat-row">
+                <div class="stat-item">
+                    <div class="stat-num">3000+</div>
+                    <div class="stat-label">短视频创作</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">100<span style="font-size:1.2rem">万</span></div>
+                    <div class="stat-label">爆款点赞</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">230+</div>
+                    <div class="stat-label">发表稿件</div>
+                </div>
+            </div>
+            <div class="edu-item">
+                <div class="edu-school">南昌航空大学科技学院</div>
+                <div class="edu-meta">新闻学 · 2022.09 — 2026.06 · 本科</div>
+                <div class="edu-courses">
+                    <span>编剧</span><span>摄影</span><span>舆论学</span>
+                    <span>广告策划</span><span>新闻采访</span><span>纪录片创作</span>
+                </div>
+            </div>
+        </div>
+        <div class="about-right reveal">
+            <blockquote class="about-quote">
+                实战经验覆盖影视创作、商业直播、新媒体运营与线下活动全领域。先后参与多部微电影、纪录片创作，全程把控选题、拍摄、布光及后期剪辑调色，作品斩获两项全国性大赛奖项。精通索尼FX3/FX6系列相机，DJI无人机操作、专业镜头、影视灯光、直播控台等全套设备，可独立完成室内外大型直播的方案规划、机位布局、信号调试与现场执机。有电视台、传媒公司、MCN机构从业经历，既能完成活动统筹、嘉宾对接、图文采编等工作，运营的新媒体账号累计百万级阅读，多篇内容被主流媒体转载；长期服务百万粉丝账号视觉拍摄与素人账号孵化，既能深耕技术创作，也能统筹项目整体落地。
+                <cite>— 赵泽玄</cite>
+            </blockquote>
+            <div class="about-tags">
+                <span>Premiere Pro</span><span>After Effects</span>
+                <span>Final Cut Pro</span><span>棚拍</span>
+                <span>户外拍摄</span><span>Lightroom</span><span>DaVinci Resolve</span>
+                <span>账号孵化</span><span>AI 剪辑辅助</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- EXPERIENCE -->
+<section id="experience">
+    <div class="section-label">Experience</div>
+    <h2 class="section-title">工作经历</h2>
+    <div class="divider"></div>
+    <div class="exp-list">
+        <div class="exp-item reveal">
+            <div class="exp-meta">
+                <div class="exp-period">2025 - 2026</div>
+                <div class="exp-company">杭州 · 呀呀叮咚有限公司</div>
+            </div>
+            <div class="exp-body">
+                <div class="exp-title">拍摄达人 / 内容创作</div>
+                <div class="exp-desc">负责百万粉丝音乐IP账号的视觉内容创作，独立完成拍摄策划、现场执行、后期剪辑全流程。服务“夏小夏”“峰峰疯了”“韩晴小可爱”等头部达人，累计播放量突破千万级。同时负责素人账号从0到1的孵化起号，成功打造“小白很白”“雷雷不累”等多个百万播放账号，展现出色的内容策划与达人运营能力。</div>
+                <div class="exp-highlight">
+                    <span>短视频创作</span><span>账号孵化</span><span>达人拍摄</span><span>百万播放</span><span>内容策划</span>
+                </div>
+            </div>
+        </div>
+        <div class="exp-item reveal">
+            <div class="exp-meta">
+                <div class="exp-period">2024</div>
+                <div class="exp-company">江西念嘉科技有限公司</div>
+            </div>
+            <div class="exp-body">
+                <div class="exp-title">直播统筹 / 摄影师</div>
+                <div class="exp-desc">统筹直播全流程执行与技术优化，负责直播日程规划、现场流程把控、机位方案配置。熟练运用索尼FX3/FX6系列相机、Blackmagic控台等专业设备，保障多场大型直播活动的画面质量与呈现效果，积累了丰富的直播运营与现场调度经验。</div>
+                <div class="exp-highlight">
+                    <span>直播运营</span><span>流程统筹</span><span>技术优化</span><span>机位调度</span><span>现场执行</span>
+                </div>
+            </div>
+        </div>
+        <div class="exp-item reveal">
+            <div class="exp-meta">
+                <div class="exp-period">2023 - 2025</div>
+                <div class="exp-company">江西广播电视台都市二套</div>
+            </div>
+            <div class="exp-body">
+                <div class="exp-title">线下项目活动组长 · 摄影师</div>
+                <div class="exp-desc">统筹管理活动嘉宾达300+人次，单次管理超20名嘉宾的前期对接与现场流程执行。协助官方公众号素材拍摄活动，拍摄现场活动影像，完成照片筛选，为官方公众号推文提供高质量素材。具备出色的活动统筹能力与现场执行经验。</div>
+                <div class="exp-highlight">
+                    <span>活动统筹</span><span>现场执行</span><span>新闻摄影</span><span>嘉宾管理</span><span>素材采集</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+    <div class="section-label">Awards</div>
+    <h2 class="section-title">获奖荣誉</h2>
+    <div class="divider"></div>
+    <div class="awards-grid">
+        <div class="award-item reveal">
+            <div class="award-rank">🏆 全国二等奖</div>
+            <div class="award-name">第八届全国微电影大赛 · 长视频组二等奖</div>
+            <div class="award-org">全国微电影大赛组委会</div>
+        </div>
+        <div class="award-item reveal">
+            <div class="award-rank">🥉 全国三等奖</div>
+            <div class="award-name">沂蒙山杯全国微电影大赛 · 三等奖</div>
+            <div class="award-org">沂蒙山杯组委会</div>
+        </div>
+        <div class="award-item reveal">
+            <div class="award-rank">🥉 省级三等奖</div>
+            <div class="award-name">江西省广告设计大赛 · 三等奖</div>
+            <div class="award-org">江西省广告协会</div>
+        </div>
+        <div class="award-item reveal">
+            <div class="award-rank">🏅 优秀奖</div>
+            <div class="award-name">第八届全国微电影大赛 · 优秀作品奖</div>
+            <div class="award-org">全国微电影大赛组委会</div>
+        </div>
+        <div class="award-item reveal">
+            <div class="award-rank">🎖 专项奖</div>
+            <div class="award-name">微电影《我为青山》获奖作品</div>
+            <div class="award-org">沂蒙山杯 · 第八届微电影大赛</div>
+        </div>
+        <div class="award-item reveal">
+            <div class="award-rank">📋 项目负责人</div>
+            <div class="award-name">融媒体中心负责人 · 稿件 230+ 篇</div>
+            <div class="award-org">校园融媒体中心 · 阅读量 97.6 万</div>
+        </div>
+    </div>
+
+    <div class="cert-section-label">📜 证书展示</div>
+    <div class="cert-gallery">
+        <div class="cert-item reveal" data-src="images/certificates/certificate-01.jpg" onclick="openLightbox(0)">
+            <img src="images/certificates/certificate-01.jpg" alt="获奖证书" loading="lazy">
+        </div>
+        <div class="cert-item reveal" data-src="images/certificates/certificate-02.jpg" onclick="openLightbox(1)">
+            <img src="images/certificates/certificate-02.jpg" alt="获奖证书" loading="lazy">
+        </div>
+        <div class="cert-item reveal" data-src="images/certificates/certificate-03.jpg" onclick="openLightbox(2)">
+            <img src="images/certificates/certificate-03.jpg" alt="获奖证书" loading="lazy">
+        </div>
+        <div class="cert-item reveal" data-src="images/certificates/certificate-04.jpg" onclick="openLightbox(3)">
+            <img src="images/certificates/certificate-04.jpg" alt="获奖证书" loading="lazy">
+        </div>
+        <div class="cert-item reveal" data-src="images/certificates/certificate-05.jpg" onclick="openLightbox(4)">
+            <img src="images/certificates/certificate-05.jpg" alt="获奖证书" loading="lazy">
+        </div>
+        <div class="cert-item reveal" data-src="images/certificates/certificate-06.jpg" onclick="openLightbox(5)">
+            <img src="images/certificates/certificate-06.jpg" alt="获奖证书" loading="lazy">
+        </div>
+        <div class="cert-item reveal" data-src="images/certificates/certificate-07.jpg" onclick="openLightbox(6)">
+            <img src="images/certificates/certificate-07.jpg" alt="获奖证书" loading="lazy">
+        </div>
+        <div class="cert-item reveal" data-src="images/certificates/certificate-08.jpg" onclick="openLightbox(7)">
+            <img src="images/certificates/certificate-08.jpg" alt="获奖证书" loading="lazy">
+        </div>
+        <div class="cert-item reveal" data-src="images/certificates/certificate-09.png" onclick="openLightbox(8)">
+            <img src="images/certificates/certificate-09.png" alt="获奖证书" loading="lazy">
+        </div>
+        <div class="cert-item reveal" data-src="images/certificates/certificate-10.jpg" onclick="openLightbox(9)">
+            <img src="images/certificates/certificate-10.jpg" alt="获奖证书" loading="lazy">
+        </div>
+        <div class="cert-item reveal" data-src="images/certificates/certificate-11.jpg" onclick="openLightbox(10)">
+            <img src="images/certificates/certificate-11.jpg" alt="获奖证书" loading="lazy">
+        </div>
+        <div class="cert-item reveal" data-src="images/certificates/certificate-12.jpg" onclick="openLightbox(11)">
+            <img src="images/certificates/certificate-12.jpg" alt="获奖证书" loading="lazy">
+        </div>
+        <div class="cert-item reveal" data-src="images/certificates/certificate-13.jpg" onclick="openLightbox(12)">
+            <img src="images/certificates/certificate-13.jpg" alt="获奖证书" loading="lazy">
+        </div>
+    </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <button class="lightbox-nav lightbox-prev" onclick="navigateLightbox(-1)">‹</button>
+    <img id="lightbox-img" src="" alt="获奖证书大图">
+    <button class="lightbox-nav lightbox-next" onclick="navigateLightbox(1)">›</button>
+    <div class="lightbox-counter" id="lightbox-counter"></div>
+</div>
+
+<!-- WORKS -->
+<section id="works">
+    <div class="section-label">Works</div>
+    <h2 class="section-title">代表作品</h2>
+    <div class="divider"></div>
+    <div class="works-grid">
+        <div class="work-item">
+            <img class="work-img" src="images/event-production.jpg" alt="多项活动全程搭建">
+            <div class="work-overlay">
+                <div class="work-type">🎪 Event Production</div>
+                <div class="work-title">多项活动全程搭建</div>
+                <div class="work-sub">活动统筹 · 全流程执行 · 现场拍摄</div>
+            </div>
+            <div class="work-arrow">↗</div>
+        </div>
+        <div class="work-item">
+            <img class="work-img" src="images/work-doc.jpg" alt="纪录片作品">
+            <div class="work-overlay">
+                <div class="work-type">🎬 Documentary</div>
+                <div class="work-title">《我为青山》微纪录片</div>
+                <div class="work-sub">沂蒙山杯全国三等奖 · 第八届全国微电影大赛二等奖</div>
+                <a class="work-link" href="https://www.xinpianchang.com/u14525248" target="_blank">在新片场观看 →</a>
+            </div>
+            <div class="work-arrow">↗</div>
+        </div>
+        <div class="work-item">
+            <img class="work-img" src="images/work-photo.jpg" alt="摄影作品">
+            <div class="work-overlay">
+                <div class="work-type">📷 Photography</div>
+                <div class="work-title">融媒体中心报道</div>
+                <div class="work-sub">YUHANG 宇航融媒体中心全站大会 · 230+ 篇稿件</div>
+                <a class="work-link" href="https://www.xinpianchang.com/u14525248" target="_blank">查看主页 →</a>
+            </div>
+            <div class="work-arrow">↗</div>
+        </div>
+        <div class="work-item">
+            <img class="work-img" src="images/work-video.jpg" alt="短视频">
+            <div class="work-overlay">
+                <div class="work-type">📱 Short Video</div>
+                <div class="work-title">专业拍摄现场</div>
+                <div class="work-sub">地下车库棚拍 · 多机位灯光布置 · 团队协作拍摄</div>
+                <a class="work-link" href="https://www.xinpianchang.com/u14525248" target="_blank">查看主页 →</a>
+            </div>
+            <div class="work-arrow">↗</div>
+        </div>
+        <div class="work-item">
+            <img class="work-img" src="images/work-live.jpg" alt="活动">
+            <div class="work-overlay">
+                <div class="work-type">🎥 Live Event</div>
+                <div class="work-title">舞台演出录制</div>
+                <div class="work-sub">多机位舞台拍摄 · 聚光灯现场录制</div>
+                <a class="work-link" href="https://www.xinpianchang.com/u14525248" target="_blank">查看主页 →</a>
+            </div>
+            <div class="work-arrow">↗</div>
+        </div>
+    </div>
+</section>
+
+<!-- DOUYIN WORKS -->
+<section id="douyin">
+    <div class="section-label">Douyin Works</div>
+    <h2 class="section-title">抖音作品节选</h2>
+    <div class="divider"></div>
+    <div class="douyin-grid">
+        <a class="douyin-item" href="https://v.douyin.com/UCd7XZCkrGk/" target="_blank">
+            <div class="douyin-thumb">🎤</div>
+            <div class="douyin-info">
+                <div class="douyin-title">长得基础唱歌就不基础</div>
+                <div class="douyin-sub">我的女人 · 翻唱 · 音乐 · 黑皮</div>
+            </div>
+            <div class="douyin-arrow">↗</div>
+        </a>
+        <a class="douyin-item" href="https://v.douyin.com/aighlasq7KM/" target="_blank">
+            <div class="douyin-thumb">🎬</div>
+            <div class="douyin-info">
+                <div class="douyin-title">三条 A 通杀牌变装</div>
+                <div class="douyin-sub">扑克变装系列 · 爆款内容</div>
+            </div>
+            <div class="douyin-arrow">↗</div>
+        </a>
+        <a class="douyin-item" href="https://v.douyin.com/wgCQ7a7DrKE/" target="_blank">
+            <div class="douyin-thumb">🎤</div>
+            <div class="douyin-info">
+                <div class="douyin-title">遇事不决，可问春风</div>
+                <div class="douyin-sub">知我 · 剑来 · 陈平安</div>
+            </div>
+            <div class="douyin-arrow">↗</div>
+        </a>
+        <a class="douyin-item" href="https://v.douyin.com/_qhGNlUuGbM/" target="_blank">
+            <div class="douyin-thumb">🎭</div>
+            <div class="douyin-info">
+                <div class="douyin-title">敢惹我兄弟？敢惹我女人？</div>
+                <div class="douyin-sub">剧情短剧 · 演员合作</div>
+            </div>
+            <div class="douyin-arrow">↗</div>
+        </a>
+        <a class="douyin-item" href="https://v.douyin.com/4HWmU2PIxmo/" target="_blank">
+            <div class="douyin-thumb">📖</div>
+            <div class="douyin-info">
+                <div class="douyin-title">跟2025年爆款主人公的合作打开方式</div>
+                <div class="douyin-sub">水手说系列 · 合作内容</div>
+            </div>
+            <div class="douyin-arrow">↗</div>
+        </a>
+        <a class="douyin-item" href="https://v.douyin.com/QdvhU55EX6Q/" target="_blank">
+            <div class="douyin-thumb">🌸</div>
+            <div class="douyin-info">
+                <div class="douyin-title">对不起了各位，我先笑为敬了</div>
+                <div class="douyin-sub">天竺少女 · 搞笑剧情</div>
+            </div>
+            <div class="douyin-arrow">↗</div>
+        </a>
+        <a class="douyin-item" href="https://v.douyin.com/y-WGyq5D9jU/" target="_blank">
+            <div class="douyin-thumb">🎵</div>
+            <div class="douyin-info">
+                <div class="douyin-title">你听过这首歌吗？</div>
+                <div class="douyin-sub">红楼梦 · 翻唱系列</div>
+            </div>
+            <div class="douyin-arrow">↗</div>
+        </a>
+        <a class="douyin-item" href="https://v.douyin.com/YOXAFmGtGvM/" target="_blank">
+            <div class="douyin-thumb">🎶</div>
+            <div class="douyin-info">
+                <div class="douyin-title">是谁发出的动静？</div>
+                <div class="douyin-sub">游山恋 · 合唱 · 好兄弟</div>
+            </div>
+            <div class="douyin-arrow">↗</div>
+        </a>
+    </div>
+    <div class="douyin-footer">
+        <span class="douyin-portal-link" style="cursor:default; opacity:0.7;">点击查看完整作品</span>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <div class="section-label">Contact</div>
+    <h2 class="contact-title">让我们一起创作</h2>
+    <p class="contact-sub">期待与您的合作，共同创造有温度的内容</p>
+    <div class="contact-methods">
+        <div class="contact-method">
+            <div class="contact-method-icon">📧</div>
+            <div class="contact-method-label">Email</div>
+            <div class="contact-method-value">zy698367@163.com</div>
+        </div>
+        <div class="contact-method">
+            <div class="contact-method-icon">📱</div>
+            <div class="contact-method-label">Phone</div>
+            <div class="contact-method-value">13647056173</div>
+        </div>
+        <div class="contact-method">
+            <div class="contact-method-icon">🔗</div>
+            <div class="contact-method-label">Portfolio</div>
+            <div class="contact-method-value">xinpianchang.com/u14525248</div>
+        </div>
+    </div>
+    <a class="contact-cta" href="mailto:zy698367@163.com">
+        <span>发送邮件</span>
+        <span>→</span>
+    </a>
+    <div class="resume-download">
+        <a href="resume.docx" target="_blank" class="resume-btn">
+            <span>📄</span> 下载简历原件
+        </a>
+        <a href="https://www.xinpianchang.com/u14525248" target="_blank" class="resume-btn">
+            <span>🎬</span> 新片场主页
+        </a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-left">
+        <strong>赵泽玄 ZhaoZexuan</strong> · 新闻学 · 2026 届
+    </div>
+    <div class="footer-right">本网站由 AI 辅助设计开发 · 2026</div>
+</footer>
+
+<script>
+    // Custom Cursor
+    const cd = document.getElementById('cd');
+    const cr = document.getElementById('cr');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+    function animateCursor() {
+        rx += (mx - rx) * 0.12;
+        ry += (my - ry) * 0.12;
+        cd.style.transform = `translate(${mx - 3}px, ${my - 3}px)`;
+        cr.style.transform = `translate(${rx - 16}px, ${ry - 16}px)`;
+        requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+    document.querySelectorAll('a, button, .work-item, .skill-item, .award-item').forEach(el => {
+        el.addEventListener('mouseenter', () => cr.style.transform += ' scale(1.5)');
+        el.addEventListener('mouseleave', () => cr.style.transform = cr.style.transform.replace(' scale(1.5)', ''));
+    });
+
+    // Nav scroll
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 60);
+        // Active nav link
+        const sections = document.querySelectorAll('section[id]');
+        let current = '';
+        sections.forEach(s => {
+            if (window.scrollY >= s.offsetTop - 120) current = s.id;
+        });
+        document.querySelectorAll('nav a').forEach(a => {
+            a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+        });
+    });
+
+    // Reveal on scroll
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+                setTimeout(() => entry.target.classList.add('visible'), i * 80);
+                revealObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Lightbox
+    const certImages = Array.from(document.querySelectorAll('.cert-item')).map(el => el.dataset.src);
+    let currentIdx = 0;
+
+    window.openLightbox = function(idx) {
+        currentIdx = idx;
+        const lb = document.getElementById('lightbox');
+        const img = document.getElementById('lightbox-img');
+        img.src = certImages[idx];
+        document.getElementById('lightbox-counter').textContent = (idx + 1) + ' / ' + certImages.length;
+        lb.style.display = 'flex';
+        requestAnimationFrame(() => lb.classList.add('active'));
+        document.body.style.overflow = 'hidden';
+    };
+
+    window.closeLightbox = function(e) {
+        if (e && e.target !== e.currentTarget) return;
+        const lb = document.getElementById('lightbox');
+        lb.classList.remove('active');
+        setTimeout(() => { lb.style.display = 'none'; document.body.style.overflow = ''; }, 300);
+    };
+
+    window.navigateLightbox = function(dir) {
+        currentIdx = (currentIdx + dir + certImages.length) % certImages.length;
+        document.getElementById('lightbox-img').src = certImages[currentIdx];
+        document.getElementById('lightbox-counter').textContent = (currentIdx + 1) + ' / ' + certImages.length;
+    };
+
+    document.addEventListener('keydown', function(e) {
+        const lb = document.getElementById('lightbox');
+        if (lb.style.display !== 'flex') return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') navigateLightbox(-1);
+        if (e.key === 'ArrowRight') navigateLightbox(1);
+    });
+</script>
+</body>
+</html>
