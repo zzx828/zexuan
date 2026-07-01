@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>赵泽玄 ZhaoZexuan — 新闻学 · 纪录片 · 影像创作</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="images/hero-bg.jpg" as="image" fetchpriority="high">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -23,11 +26,14 @@
         body {
             background: var(--bg);
             color: var(--text);
-            font-family: 'Inter', 'PingFang SC', sans-serif;
+            font-family: 'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
             -webkit-font-smoothing:antialiased;
             overflow-x:hidden;
         }
-        em { font-family:'Noto Serif SC',serif; font-style:normal; }
+        em, .nav-logo, .hero-name, .section-title, .stat-num, .edu-school, .exp-title, .work-title, .skill-name, .award-name, .cert-item, .contact-title, .douyin-title {
+            font-family:'Noto Serif SC', 'Songti SC', 'STSongti', 'SimSun', 'Noto Serif CJK SC', serif;
+        }
+        em { font-style:normal; }
 
         /* ====== CURSOR ====== */
         .cursor-dot {
@@ -926,6 +932,31 @@
                 grid-template-columns: repeat(2, 1fr);
                 gap: 16px;
             }
+            /* Disable parallax on mobile for performance */
+            #experience, #awards, #douyin {
+                background-attachment: scroll !important;
+            }
+        }
+        /* WebP background support */
+        .webp .hero-bg {
+            background-image:
+                linear-gradient(to bottom, rgba(10,10,10,.3) 0%, rgba(10,10,10,.1) 40%, rgba(10,10,10,.85) 80%, var(--bg) 100%),
+                url('images-webp/hero-bg.webp');
+        }
+        .webp#experience, .webp #experience {
+            background-image:
+                linear-gradient(to bottom, rgba(10,10,10,.85) 0%, rgba(10,10,10,.6) 50%, rgba(10,10,10,.85) 100%),
+                url('images-webp/experience-bg.webp');
+        }
+        .webp#awards, .webp #awards {
+            background-image:
+                linear-gradient(to bottom, rgba(10,10,10,.88) 0%, rgba(10,10,10,.65) 50%, rgba(10,10,10,.88) 100%),
+                url('images-webp/awards-bg.webp');
+        }
+        .webp#douyin, .webp #douyin {
+            background-image:
+                linear-gradient(to bottom, rgba(10,10,10,.85) 0%, rgba(10,10,10,.7) 50%, rgba(10,10,10,.85) 100%),
+                url('images-webp/douyin-bg.webp');
         }
     </style>
 </head>
@@ -978,10 +1009,10 @@
         <div class="about-left reveal">
             <div class="about-photo-wrap reveal">
                 <div class="about-photo-grid">
-                    <img src="images/portrait-1.jpg" alt="赵泽玄 个人照片" class="about-portrait">
-                    <img src="images/portrait-2.jpg" alt="赵泽玄 个人照片" class="about-portrait">
-                    <img src="images/portrait-3.jpg" alt="赵泽玄 个人照片" class="about-portrait">
-                    <img src="images/portrait-4.jpg" alt="赵泽玄 个人照片" class="about-portrait">
+                    <picture><source srcset="images-webp/portrait-1.webp" type="image/webp"><img src="images/portrait-1.jpg" alt="赵泽玄 个人照片" class="about-portrait"></picture>
+                    <picture><source srcset="images-webp/portrait-2.webp" type="image/webp"><img src="images/portrait-2.jpg" alt="赵泽玄 个人照片" class="about-portrait"></picture>
+                    <picture><source srcset="images-webp/portrait-3.webp" type="image/webp"><img src="images/portrait-3.jpg" alt="赵泽玄 个人照片" class="about-portrait"></picture>
+                    <picture><source srcset="images-webp/portrait-4.webp" type="image/webp"><img src="images/portrait-4.jpg" alt="赵泽玄 个人照片" class="about-portrait"></picture>
                 </div>
             </div>
             <div class="key-highlights" style="margin-bottom: 48px; text-align: center;">
@@ -1126,43 +1157,43 @@
     <div class="cert-section-label">📜 证书展示</div>
     <div class="cert-gallery">
         <div class="cert-item reveal" data-src="images/certificates/certificate-01.jpg" onclick="openLightbox(0)">
-            <img src="images/certificates/certificate-01.jpg" alt="获奖证书" loading="lazy">
+            <picture><source srcset="images-webp/certificates/certificate-01.webp" type="image/webp"><img src="images/certificates/certificate-01.jpg" alt="获奖证书" loading="lazy"></picture>
         </div>
         <div class="cert-item reveal" data-src="images/certificates/certificate-02.jpg" onclick="openLightbox(1)">
-            <img src="images/certificates/certificate-02.jpg" alt="获奖证书" loading="lazy">
+            <picture><source srcset="images-webp/certificates/certificate-02.webp" type="image/webp"><img src="images/certificates/certificate-02.jpg" alt="获奖证书" loading="lazy"></picture>
         </div>
         <div class="cert-item reveal" data-src="images/certificates/certificate-03.jpg" onclick="openLightbox(2)">
-            <img src="images/certificates/certificate-03.jpg" alt="获奖证书" loading="lazy">
+            <picture><source srcset="images-webp/certificates/certificate-03.webp" type="image/webp"><img src="images/certificates/certificate-03.jpg" alt="获奖证书" loading="lazy"></picture>
         </div>
         <div class="cert-item reveal" data-src="images/certificates/certificate-04.jpg" onclick="openLightbox(3)">
-            <img src="images/certificates/certificate-04.jpg" alt="获奖证书" loading="lazy">
+            <picture><source srcset="images-webp/certificates/certificate-04.webp" type="image/webp"><img src="images/certificates/certificate-04.jpg" alt="获奖证书" loading="lazy"></picture>
         </div>
         <div class="cert-item reveal" data-src="images/certificates/certificate-05.jpg" onclick="openLightbox(4)">
-            <img src="images/certificates/certificate-05.jpg" alt="获奖证书" loading="lazy">
+            <picture><source srcset="images-webp/certificates/certificate-05.webp" type="image/webp"><img src="images/certificates/certificate-05.jpg" alt="获奖证书" loading="lazy"></picture>
         </div>
         <div class="cert-item reveal" data-src="images/certificates/certificate-06.jpg" onclick="openLightbox(5)">
-            <img src="images/certificates/certificate-06.jpg" alt="获奖证书" loading="lazy">
+            <picture><source srcset="images-webp/certificates/certificate-06.webp" type="image/webp"><img src="images/certificates/certificate-06.jpg" alt="获奖证书" loading="lazy"></picture>
         </div>
         <div class="cert-item reveal" data-src="images/certificates/certificate-07.jpg" onclick="openLightbox(6)">
-            <img src="images/certificates/certificate-07.jpg" alt="获奖证书" loading="lazy">
+            <picture><source srcset="images-webp/certificates/certificate-07.webp" type="image/webp"><img src="images/certificates/certificate-07.jpg" alt="获奖证书" loading="lazy"></picture>
         </div>
         <div class="cert-item reveal" data-src="images/certificates/certificate-08.jpg" onclick="openLightbox(7)">
-            <img src="images/certificates/certificate-08.jpg" alt="获奖证书" loading="lazy">
+            <picture><source srcset="images-webp/certificates/certificate-08.webp" type="image/webp"><img src="images/certificates/certificate-08.jpg" alt="获奖证书" loading="lazy"></picture>
         </div>
         <div class="cert-item reveal" data-src="images/certificates/certificate-09.png" onclick="openLightbox(8)">
-            <img src="images/certificates/certificate-09.png" alt="获奖证书" loading="lazy">
+            <picture><source srcset="images-webp/certificates/certificate-09.webp" type="image/webp"><img src="images/certificates/certificate-09.png" alt="获奖证书" loading="lazy"></picture>
         </div>
         <div class="cert-item reveal" data-src="images/certificates/certificate-10.jpg" onclick="openLightbox(9)">
-            <img src="images/certificates/certificate-10.jpg" alt="获奖证书" loading="lazy">
+            <picture><source srcset="images-webp/certificates/certificate-10.webp" type="image/webp"><img src="images/certificates/certificate-10.jpg" alt="获奖证书" loading="lazy"></picture>
         </div>
         <div class="cert-item reveal" data-src="images/certificates/certificate-11.jpg" onclick="openLightbox(10)">
-            <img src="images/certificates/certificate-11.jpg" alt="获奖证书" loading="lazy">
+            <picture><source srcset="images-webp/certificates/certificate-11.webp" type="image/webp"><img src="images/certificates/certificate-11.jpg" alt="获奖证书" loading="lazy"></picture>
         </div>
         <div class="cert-item reveal" data-src="images/certificates/certificate-12.jpg" onclick="openLightbox(11)">
-            <img src="images/certificates/certificate-12.jpg" alt="获奖证书" loading="lazy">
+            <picture><source srcset="images-webp/certificates/certificate-12.webp" type="image/webp"><img src="images/certificates/certificate-12.jpg" alt="获奖证书" loading="lazy"></picture>
         </div>
         <div class="cert-item reveal" data-src="images/certificates/certificate-13.jpg" onclick="openLightbox(12)">
-            <img src="images/certificates/certificate-13.jpg" alt="获奖证书" loading="lazy">
+            <picture><source srcset="images-webp/certificates/certificate-13.webp" type="image/webp"><img src="images/certificates/certificate-13.jpg" alt="获奖证书" loading="lazy"></picture>
         </div>
     </div>
 </section>
@@ -1183,7 +1214,7 @@
     <div class="divider"></div>
     <div class="works-grid">
         <div class="work-item">
-            <img class="work-img" src="images/event-production.jpg" alt="多项活动全程搭建">
+            <picture><source srcset="images-webp/event-production.webp" type="image/webp"><img class="work-img" src="images/event-production.jpg" alt="多项活动全程搭建"></picture>
             <div class="work-overlay">
                 <div class="work-type">🎪 Event Production</div>
                 <div class="work-title">多项活动全程搭建</div>
@@ -1192,7 +1223,7 @@
             <div class="work-arrow">↗</div>
         </div>
         <div class="work-item">
-            <img class="work-img" src="images/work-doc.jpg" alt="纪录片作品">
+            <picture><source srcset="images-webp/work-doc.webp" type="image/webp"><img class="work-img" src="images/work-doc.jpg" alt="纪录片作品"></picture>
             <div class="work-overlay">
                 <div class="work-type">🎬 Documentary</div>
                 <div class="work-title">《我为青山》微纪录片</div>
@@ -1202,7 +1233,7 @@
             <div class="work-arrow">↗</div>
         </div>
         <div class="work-item">
-            <img class="work-img" src="images/work-photo.jpg" alt="摄影作品">
+            <picture><source srcset="images-webp/work-photo.webp" type="image/webp"><img class="work-img" src="images/work-photo.jpg" alt="摄影作品"></picture>
             <div class="work-overlay">
                 <div class="work-type">📷 Photography</div>
                 <div class="work-title">融媒体中心报道</div>
@@ -1212,7 +1243,7 @@
             <div class="work-arrow">↗</div>
         </div>
         <div class="work-item">
-            <img class="work-img" src="images/work-video.jpg" alt="短视频">
+            <picture><source srcset="images-webp/work-video.webp" type="image/webp"><img class="work-img" src="images/work-video.jpg" alt="短视频"></picture>
             <div class="work-overlay">
                 <div class="work-type">📱 Short Video</div>
                 <div class="work-title">专业拍摄现场</div>
@@ -1222,7 +1253,7 @@
             <div class="work-arrow">↗</div>
         </div>
         <div class="work-item">
-            <img class="work-img" src="images/work-live.jpg" alt="活动">
+            <picture><source srcset="images-webp/work-live.webp" type="image/webp"><img class="work-img" src="images/work-live.jpg" alt="活动"></picture>
             <div class="work-overlay">
                 <div class="work-type">🎥 Live Event</div>
                 <div class="work-title">舞台演出录制</div>
@@ -1434,6 +1465,14 @@
         if (e.key === 'ArrowLeft') navigateLightbox(-1);
         if (e.key === 'ArrowRight') navigateLightbox(1);
     });
+
+    // WebP detection for CSS background images
+    (function() {
+        var canvas = document.createElement('canvas');
+        if (canvas.toDataURL('image/webp').indexOf('data:image/webp') === 0) {
+            document.documentElement.classList.add('webp');
+        }
+    })();
 </script>
 </body>
 </html>
