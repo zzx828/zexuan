@@ -846,6 +846,14 @@
         #works { background:var(--bg); }
         .works-featured {
             margin-top:48px;
+            display:grid;
+            grid-template-columns:2fr 1fr;
+            gap:24px;
+            max-width:1100px;
+        }
+        .work-doc-card-secondary {
+            max-width:100%;
+            aspect-ratio:4/3;
         }
         .work-doc-card {
             position:relative;
@@ -1275,6 +1283,8 @@
             .wt-item { margin-bottom:40px; }
             .works-grid { grid-template-columns:1fr; }
             .work-item:first-child { grid-column:span 1; aspect-ratio:16/10; }
+            .works-featured { grid-template-columns:1fr; }
+            .work-doc-card-secondary { aspect-ratio:16/10; }
             .work-overlay { opacity:1; }
             .contact-methods { flex-direction:column; align-items:center; }
             .contact-method { max-width:100%; width:100%; }
@@ -1862,7 +1872,26 @@
                 <div class="work-doc-bottom">
                     <h3 class="work-doc-title">《我为青山》</h3>
                     <p class="work-doc-desc">赴井冈山完成选题策划与人物专访，三天掌机拍摄，统筹灯光架构与无人机航拍，熟练操作PR、剪映、Davinci完成后期制作。</p>
-                    <a class="xinpianchang-btn" href="https://www.xinpianchang.com/u14525248" target="_blank">
+                    <a class="xinpianchang-btn" href="https://www.xinpianchang.com/a13391665?from=webShare&channel=copyLink" target="_blank">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+                        点击前往新片场观看
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="work-doc-card work-doc-card-secondary">
+            <picture><source srcset="images-webp/work-jindu.webp" type="image/webp"><img class="work-doc-img" src="images/work-jindu.jpg" alt="少年的瘾"></picture>
+            <div class="work-doc-overlay">
+                <div class="work-doc-meta">
+                    <span class="work-doc-type">🎬 Anti-Drug Film</span>
+                    <div class="work-doc-badges">
+                        <span class="work-doc-badge">🏆 2024江北宁波禁毒征集比赛一等奖</span>
+                    </div>
+                </div>
+                <div class="work-doc-bottom">
+                    <h3 class="work-doc-title">《少年的“瘾”》</h3>
+                    <p class="work-doc-desc">以毒品对青少年侵蚀为题材，从导演视角到后期调色全程参与，作品贴合现实议题，引发社会对青少年禁毒的广泛关注。</p>
+                    <a class="xinpianchang-btn" href="https://www.xinpianchang.com/a13391683?from=webShare&channel=copyLink" target="_blank">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
                         点击前往新片场观看
                     </a>
