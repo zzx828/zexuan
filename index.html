@@ -359,10 +359,10 @@
         }
         .about-tags span:hover { border-color:var(--accent); color:var(--accent); }
 
-        /* ====== EXPERIENCE ====== */
-        #experience {
+        /* ====== EXPERIENCE / PROJECTS ====== */
+        #experience, #projects {
             background:
-                linear-gradient(to bottom, rgba(10,10,10,.85) 0%, rgba(10,10,10,.6) 50%, rgba(10,10,10,.85) 100%),
+                linear-gradient(to bottom, rgba(10,10,10,.88) 0%, rgba(10,10,10,.65) 50%, rgba(10,10,10,.88) 100%),
                 url('images/experience-bg.jpg') center/cover fixed no-repeat;
         }
         /* ====== PROJECTS / WORK TABS ====== */
@@ -794,6 +794,92 @@
 
         /* ====== WORKS ====== */
         #works { background:var(--bg); }
+        .works-featured {
+            margin-top:48px;
+        }
+        .work-doc-card {
+            position:relative;
+            width:100%;
+            max-width:1100px;
+            aspect-ratio:16/9;
+            overflow:hidden;
+            border-radius:16px;
+            border:1px solid var(--border);
+            box-shadow:0 24px 80px rgba(0,0,0,.5);
+            transition:box-shadow .4s, transform .4s, border-color .4s;
+            cursor:pointer;
+        }
+        .work-doc-card:hover {
+            transform:translateY(-4px);
+            border-color:rgba(201,169,110,.5);
+            box-shadow:
+                0 0 0 1px rgba(201,169,110,.2),
+                0 0 30px rgba(201,169,110,.12),
+                0 0 60px rgba(201,169,110,.06),
+                0 32px 90px rgba(0,0,0,.55);
+        }
+        .work-doc-img {
+            width:100%; height:100%;
+            object-fit:cover;
+            filter:brightness(.7) saturate(.8);
+            transition:transform .6s, filter .6s;
+        }
+        .work-doc-card:hover .work-doc-img {
+            transform:scale(1.03);
+            filter:brightness(.55) saturate(1);
+        }
+        .work-doc-overlay {
+            position:absolute; inset:0;
+            background:linear-gradient(to top, rgba(10,10,10,.95) 0%, rgba(10,10,10,.4) 45%, transparent 70%);
+            display:flex; flex-direction:column; justify-content:space-between;
+            padding:32px 40px;
+        }
+        .work-doc-meta { display:flex; flex-direction:column; gap:10px; }
+        .work-doc-type {
+            font-size:.65rem; letter-spacing:.18em; text-transform:uppercase;
+            color:var(--accent); font-weight:500;
+        }
+        .work-doc-badges { display:flex; gap:10px; flex-wrap:wrap; }
+        .work-doc-badge {
+            font-size:.68rem; letter-spacing:.06em;
+            background:rgba(201,169,110,.12);
+            border:1px solid rgba(201,169,110,.3);
+            color:var(--accent);
+            padding:4px 14px; border-radius:40px;
+        }
+        .work-doc-bottom { display:flex; flex-direction:column; gap:12px; }
+        .work-doc-title {
+            font-family:'Noto Serif SC', serif;
+            font-size:clamp(2rem, 5vw, 3.5rem);
+            font-weight:700; color:#fff;
+            line-height:1.1;
+            text-shadow:0 2px 20px rgba(0,0,0,.5);
+        }
+        .work-doc-desc {
+            font-size:.85rem; color:rgba(255,255,255,.65);
+            max-width:560px; line-height:1.7;
+        }
+        .xinpianchang-btn {
+            display:inline-flex; align-items:center; gap:10px;
+            position:absolute; bottom:36px; right:40px;
+            padding:12px 28px;
+            background:var(--accent);
+            color:#0a0a0a;
+            font-size:.78rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase;
+            text-decoration:none; border-radius:6px;
+            transition:background .3s, box-shadow .3s, transform .2s;
+        }
+        .xinpianchang-btn:hover {
+            background:var(--accent2);
+            box-shadow:0 0 28px rgba(201,169,110,.4), 0 0 56px rgba(201,169,110,.2);
+            transform:translateY(-2px);
+        }
+        @media (max-width:768px) {
+            .work-doc-overlay { padding:20px 24px; }
+            .work-doc-title { font-size:1.8rem; }
+            .work-doc-desc { display:none; }
+            .xinpianchang-btn { bottom:20px; right:20px; padding:10px 20px; font-size:.7rem; }
+        }
         .works-grid {
             display:grid;
             grid-template-columns:1fr 1fr;
@@ -1127,7 +1213,7 @@
                 gap: 16px;
             }
             /* Disable parallax on mobile for performance */
-            #experience, #awards, #douyin {
+            #experience, #projects, #awards, #douyin {
                 background-attachment: scroll !important;
             }
         }
@@ -1137,9 +1223,9 @@
                 linear-gradient(to bottom, rgba(10,10,10,.3) 0%, rgba(10,10,10,.1) 40%, rgba(10,10,10,.85) 80%, var(--bg) 100%),
                 url('images-webp/hero-bg.webp');
         }
-        .webp#experience, .webp #experience {
+        .webp#experience, .webp#projects, .webp #experience, .webp #projects {
             background-image:
-                linear-gradient(to bottom, rgba(10,10,10,.85) 0%, rgba(10,10,10,.6) 50%, rgba(10,10,10,.85) 100%),
+                linear-gradient(to bottom, rgba(10,10,10,.88) 0%, rgba(10,10,10,.65) 50%, rgba(10,10,10,.88) 100%),
                 url('images-webp/experience-bg.webp');
         }
         .webp#awards, .webp #awards {
@@ -1663,55 +1749,26 @@
     <div class="section-label">Works</div>
     <h2 class="section-title">代表作品</h2>
     <div class="divider"></div>
-    <div class="works-grid">
-        <div class="work-item">
-            <picture><source srcset="images-webp/event-production.webp" type="image/webp"><img class="work-img" src="images/event-production.jpg" alt="多项活动全程搭建"></picture>
-            <div class="work-overlay">
-                <div class="work-type">🎪 Event Production</div>
-                <div class="work-title">多项活动全程搭建</div>
-                <div class="work-sub">活动统筹 · 全流程执行 · 现场拍摄</div>
+    <div class="works-featured">
+        <div class="work-doc-card">
+            <picture><source srcset="images-webp/work-doc.webp" type="image/webp"><img class="work-doc-img" src="images/work-doc.jpg" alt="我为青山微纪录片"></picture>
+            <div class="work-doc-overlay">
+                <div class="work-doc-meta">
+                    <span class="work-doc-type">🎬 Documentary</span>
+                    <div class="work-doc-badges">
+                        <span class="work-doc-badge">🏆 第八届全国微电影大赛二等奖</span>
+                        <span class="work-doc-badge">🏅 沂蒙山杯全国三等奖</span>
+                    </div>
+                </div>
+                <div class="work-doc-bottom">
+                    <h3 class="work-doc-title">《我为青山》</h3>
+                    <p class="work-doc-desc">赴井冈山完成选题策划与人物专访，三天掌机拍摄，统筹灯光架构与无人机航拍，熟练操作PR、剪映、Davinci完成后期制作。</p>
+                    <a class="xinpianchang-btn" href="https://www.xinpianchang.com/u14525248" target="_blank">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+                        点击前往新片场观看
+                    </a>
+                </div>
             </div>
-            <div class="work-arrow">↗</div>
-        </div>
-        <div class="work-item">
-            <picture><source srcset="images-webp/work-doc.webp" type="image/webp"><img class="work-img" src="images/work-doc.jpg" alt="纪录片作品"></picture>
-            <div class="work-overlay">
-                <div class="work-type">🎬 Documentary</div>
-                <div class="work-title">《我为青山》微纪录片</div>
-                <div class="work-sub">沂蒙山杯全国三等奖 · 第八届全国微电影大赛二等奖</div>
-                <a class="work-link" href="https://www.xinpianchang.com/u14525248" target="_blank">在新片场观看 →</a>
-            </div>
-            <div class="work-arrow">↗</div>
-        </div>
-        <div class="work-item">
-            <picture><source srcset="images-webp/work-photo.webp" type="image/webp"><img class="work-img" src="images/work-photo.jpg" alt="摄影作品"></picture>
-            <div class="work-overlay">
-                <div class="work-type">📷 Photography</div>
-                <div class="work-title">融媒体中心报道</div>
-                <div class="work-sub">YUHANG 宇航融媒体中心全站大会 · 230+ 篇稿件</div>
-                <a class="work-link" href="https://www.xinpianchang.com/u14525248" target="_blank">查看主页 →</a>
-            </div>
-            <div class="work-arrow">↗</div>
-        </div>
-        <div class="work-item">
-            <picture><source srcset="images-webp/work-video.webp" type="image/webp"><img class="work-img" src="images/work-video.jpg" alt="短视频"></picture>
-            <div class="work-overlay">
-                <div class="work-type">📱 Short Video</div>
-                <div class="work-title">专业拍摄现场</div>
-                <div class="work-sub">地下车库棚拍 · 多机位灯光布置 · 团队协作拍摄</div>
-                <a class="work-link" href="https://www.xinpianchang.com/u14525248" target="_blank">查看主页 →</a>
-            </div>
-            <div class="work-arrow">↗</div>
-        </div>
-        <div class="work-item">
-            <picture><source srcset="images-webp/work-live.webp" type="image/webp"><img class="work-img" src="images/work-live.jpg" alt="活动"></picture>
-            <div class="work-overlay">
-                <div class="work-type">🎥 Live Event</div>
-                <div class="work-title">舞台演出录制</div>
-                <div class="work-sub">多机位舞台拍摄 · 聚光灯现场录制</div>
-                <a class="work-link" href="https://www.xinpianchang.com/u14525248" target="_blank">查看主页 →</a>
-            </div>
-            <div class="work-arrow">↗</div>
         </div>
     </div>
 </section>
