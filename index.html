@@ -1085,13 +1085,22 @@
                 linear-gradient(to bottom, rgba(10,10,10,.85) 0%, rgba(10,10,10,.7) 50%, rgba(10,10,10,.85) 100%),
                 url('images/douyin-bg.jpg') center/cover fixed no-repeat;
         }
+        .douyin-lead {
+            text-align:center;
+            font-size:.78rem;
+            letter-spacing:.12em;
+            color:var(--text-muted);
+            margin-bottom:32px;
+            margin-top:-16px;
+            text-transform:uppercase;
+        }
         .douyin-grid {
             display:grid;
             grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
             gap:2px;
             background:var(--border);
             border:1px solid var(--border);
-            border-radius:var(--radius);
+            border-radius:12px;
             overflow:hidden;
             margin-bottom:40px;
         }
@@ -1102,22 +1111,46 @@
             background:var(--bg);
             padding:20px 24px;
             text-decoration:none;
-            transition:background .3s;
+            transition:background .3s, box-shadow .3s, border-color .3s;
+            border:1px solid transparent;
+            position:relative;
         }
-        .douyin-item:hover { background:var(--surface2); }
+        .douyin-item::before {
+            content:'';
+            position:absolute; inset:0;
+            box-shadow:inset 0 0 0 0 rgba(201,169,110,0);
+            transition:box-shadow .3s;
+            pointer-events:none;
+            border-radius:0;
+        }
+        .douyin-item:hover {
+            background:var(--surface2);
+            border-color:rgba(201,169,110,.25);
+            box-shadow:0 0 0 1px rgba(201,169,110,.15), 0 0 20px rgba(201,169,110,.07);
+        }
+        .douyin-item:hover::before {
+            box-shadow:inset 0 0 0 2px rgba(201,169,110,.35);
+        }
         .douyin-thumb {
             font-size:1.8rem;
             flex-shrink:0;
             width:48px; height:48px;
             display:flex; align-items:center; justify-content:center;
             background:var(--surface2);
-            border-radius:var(--radius);
+            border-radius:10px;
+            transition:background .3s, transform .3s;
+        }
+        .douyin-item:hover .douyin-thumb {
+            background:rgba(201,169,110,.15);
+            transform:scale(1.08);
         }
         .douyin-info { flex:1; min-width:0; }
         .douyin-title {
             font-family:'Noto Serif SC',serif;
             font-size:.95rem;
             font-weight:600;
+            color:var(--text);
+            transition:color .3s;
             color:var(--text);
             margin-bottom:4px;
             white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
@@ -1139,9 +1172,17 @@
             letter-spacing:.1em;
             color:var(--accent);
             text-decoration:none;
-            border-bottom:1px solid var(--border);
-            padding-bottom:4px;
-            transition:border-color .3s;
+            padding:10px 28px;
+            border:1px solid rgba(201,169,110,.35);
+            border-radius:40px;
+            transition:all .3s;
+            text-transform:uppercase;
+        }
+        .douyin-portal-link:hover {
+            background:rgba(201,169,110,.1);
+            border-color:var(--accent);
+            box-shadow:0 0 20px rgba(201,169,110,.15);
+            color:var(--accent2);
         }
         .douyin-portal-link:hover { border-color:var(--accent); }
 
@@ -1836,6 +1877,7 @@
     <div class="section-label">Douyin Works</div>
     <h2 class="section-title">抖音作品节选</h2>
     <div class="divider"></div>
+    <p class="douyin-lead">点击任意卡片，直达抖音观看完整视频</p>
     <div class="douyin-grid">
         <a class="douyin-item" href="https://v.douyin.com/UCd7XZCkrGk/" target="_blank">
             <div class="douyin-thumb">🎤</div>
@@ -1903,7 +1945,10 @@
         </a>
     </div>
     <div class="douyin-footer">
-        <span class="douyin-portal-link" style="cursor:default; opacity:0.7;">点击查看完整作品</span>
+        <a class="douyin-portal-link" href="https://www.douyin.com/user/MS4wLjABAAAA" target="_blank">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.59a8.16 8.16 0 0 0 4.77 1.52V6.81a4.86 4.86 0 0 1-1-.12z"/></svg>
+            更多作品，持续更新中 →
+        </a>
     </div>
 </section>
 
@@ -1934,7 +1979,7 @@
         <span>→</span>
     </a>
     <div class="resume-download">
-        <a href="resume.docx" target="_blank" class="resume-btn">
+        <a href="zhaozexuan-resume-2026.docx" target="_blank" class="resume-btn">
             <span>📄</span> 下载简历原件
         </a>
         <a href="https://www.xinpianchang.com/u14525248" target="_blank" class="resume-btn">
