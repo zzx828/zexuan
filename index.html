@@ -704,6 +704,66 @@
             color:var(--accent);
         }
 
+        /* Work experience image gallery */
+        .wt-gallery-label {
+            font-size:.66rem;
+            letter-spacing:.18em;
+            text-transform:uppercase;
+            color:var(--accent);
+            margin:22px 0 12px;
+            display:flex;
+            align-items:center;
+            gap:12px;
+        }
+        .wt-gallery-label::after {
+            content:'';
+            flex:1;
+            height:1px;
+            background:var(--border);
+        }
+        .wt-gallery {
+            display:grid;
+            grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+            gap:10px;
+        }
+        .wt-thumb {
+            position:relative;
+            margin:0;
+            border-radius:8px;
+            overflow:hidden;
+            cursor:pointer;
+            aspect-ratio:4/3;
+            background:var(--surface2);
+            border:1px solid var(--border);
+            transition:transform .4s cubic-bezier(.25,.46,.45,.94), box-shadow .4s, border-color .4s;
+        }
+        .wt-thumb:hover {
+            transform:translateY(-3px);
+            border-color:rgba(201,169,110,.5);
+            box-shadow:0 10px 28px rgba(0,0,0,.5);
+        }
+        .wt-thumb img {
+            width:100%; height:100%;
+            object-fit:cover;
+            display:block;
+            transition:transform .6s, filter .6s;
+            filter:saturate(.9) brightness(.92);
+        }
+        .wt-thumb:hover img { transform:scale(1.06); filter:saturate(1) brightness(1); }
+        .wt-thumb figcaption {
+            position:absolute;
+            left:0; right:0; bottom:0;
+            padding:8px 10px;
+            font-size:.68rem;
+            color:#fff;
+            background:linear-gradient(to top, rgba(10,10,10,.92), transparent);
+            letter-spacing:.02em;
+        }
+        @media (max-width:768px){
+            .wt-gallery { grid-template-columns:repeat(2,1fr); gap:8px; }
+            .wt-thumb figcaption { font-size:.6rem; padding:5px 7px; }
+        }
+
         /* Mobile responsive for new section */
         @media (max-width:768px) {
             .subsection-title { font-size:1.2rem; margin:40px 0 22px; }
@@ -1617,7 +1677,6 @@
     <div class="section-label">What I Do</div>
     <h2 class="section-title">我能做什么</h2>
     <div class="divider"></div>
-    <p class="cap-lead">新闻学背景 + 四年实战，我能独立完成<span class="kw">从创意到成片</span>的全链路影像生产，也能<span class="kw">统筹直播与新媒体项目</span>的整体落地。</p>
     <div class="cap-grid">
         <div class="cap-card reveal">
             <div class="cap-num">01</div>
@@ -1707,7 +1766,7 @@
             <!-- Project 3 -->
             <div class="proj-card reveal">
                 <div class="proj-cover">
-                    <picture><source srcset="images-webp/work-photo.webp" type="image/webp"><img src="images/work-photo.jpg" alt="夏小夏生日会直播"></picture>
+                    <img src="images/work-xiaxia-live.jpg" alt="夏小夏造梦音乐会直播">
                     <div class="proj-cover-overlay">
                         <span class="proj-year">2025</span>
                     </div>
@@ -1814,6 +1873,18 @@
                     <h3 class="wt-title">视效部摄像</h3>
                     <p class="wt-desc">活跃在网络平台，主要负责对接制定方案、拍摄活动策划和现场，产出合理合适的优质内容。服务「夏小夏」（822万粉）、「峰峰疯了」（103万粉）、「玖儿」（118万粉）等头部音乐IP，负责账号视觉内容拍摄与制作。主导「雷雷不累」从0到1起号，现粉丝25万、单条最高181万赞；操盘「小白很白」冷启动，首条视频即获8000赞、现粉丝1.5万。</p>
                     <div class="wt-tags"><span>百万粉丝账号运营</span><span>短视频拍摄</span><span>账号孵化</span><span>素人起号</span></div>
+                    <div class="wt-gallery-label">现场工作实拍</div>
+                    <div class="wt-gallery">
+                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg'],0)"><img src="images/wt-cam-01.jpg" alt="实时监视器监看" loading="lazy"><figcaption>实时监视器监看</figcaption></figure>
+                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg'],1)"><img src="images/wt-cam-02.jpg" alt="影棚布光·古筝录制" loading="lazy"><figcaption>影棚布光 · 古筝录制</figcaption></figure>
+                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg'],2)"><img src="images/wt-cam-03.jpg" alt="抖音直播控台界面" loading="lazy"><figcaption>抖音直播控台界面</figcaption></figure>
+                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg'],3)"><img src="images/wt-cam-04.jpg" alt="索尼FX系列机位操作" loading="lazy"><figcaption>索尼 FX 机位操作</figcaption></figure>
+                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg'],4)"><img src="images/wt-cam-05.jpg" alt="舞台烟雾表演者跟拍" loading="lazy"><figcaption>舞台烟雾 · 表演跟拍</figcaption></figure>
+                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg'],5)"><img src="images/work-xiaxia-live.jpg" alt="多机位现场录制" loading="lazy"><figcaption>多机位现场录制</figcaption></figure>
+                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg'],6)"><img src="images/wt-cam-07.jpg" alt="影视灯光设备阵列" loading="lazy"><figcaption>影视灯光设备阵列</figcaption></figure>
+                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg'],7)"><img src="images/wt-cam-08.jpg" alt="演播室机位调度" loading="lazy"><figcaption>演播室机位调度</figcaption></figure>
+            <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg'],8)"><img src="images/wt-cam-09.jpg" alt="导播控台·现场调度" loading="lazy"><figcaption>导播控台 · 现场调度</figcaption></figure>
+                    </div>
                 </div>
             </div>
 
@@ -1823,8 +1894,16 @@
                 <div class="wt-body">
                     <div class="wt-company">江西广播电视台都市二套</div>
                     <h3 class="wt-title">线下项目活动策划 · 活动摄影</h3>
-                    <p class="wt-desc">统筹管理活动嘉宾达300+人次，任线下项目活动组长，统筹300+人次嘉宾全流程管理，单次对接20+嘉宾的前期沟通与现场执行。担任活动摄影师，负责12场省内活动影像捕捉与关键环节记录，高效完成照片筛选及基础后期处理。负责官方公众号活动影像拍摄与素材筛选，高质量产出推文配图，支撑频道内容传播。</p>
-                    <div class="wt-tags"><span>活动统筹</span><span>新闻摄影</span><span>12场省内活动</span><span>300+人次管理</span></div>
+                    <p class="wt-desc">任线下项目活动组长，统筹大型活动全流程。</p><p class="wt-desc" style="margin-top:8px;"><strong>代表项目：永修「情定吴城·向幸福出发」移风易俗集体婚礼暨 UP 青年交友活动</strong>——江西广播电视台联合永修县民政局、团县委等10+部门共同主办，15对新人参与，涵盖中式集体婚礼（凤冠霞帔古礼）、候鸟博物馆生态研学、百人交友破冰等环节。作为策划执笔与现场摄影师，全程负责主持稿撰写（含古礼流程、领导致辞衔接词、移风易俗问答10题）、多机位现场拍摄及公众号推文配图产出，全链承接从策划到影像交付。</p><p class="wt-desc" style="margin-top:8px;">统筹管理活动嘉宾达300+人次，单次对接20+嘉宾的前期沟通与现场执行。负责12场省内活动影像捕捉，高效完成照片筛选及基础后期处理，支撑频道公众号内容传播与省级媒体矩阵分发。</p>
+                    <div class="wt-tags"><span>活动统筹</span><span>新闻摄影</span><span>主持稿撰写</span><span>策划执笔</span><span>12场省内活动</span><span>300+人次管理</span></div>
+                    <div class="wt-gallery-label">现场工作实拍</div>
+                    <div class="wt-gallery">
+                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-tv-01.jpg','images/wt-tv-02.jpg','images/wt-tv-03.jpg','images/wt-tv-04.jpg','images/wt-tv-05.png'],0)"><img src="images/wt-tv-01.jpg" alt="定制黄酒·活动伴手礼" loading="lazy"><figcaption>定制黄酒 · 活动伴手礼</figcaption></figure>
+                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-tv-01.jpg','images/wt-tv-02.jpg','images/wt-tv-03.jpg','images/wt-tv-04.jpg','images/wt-tv-05.png'],1)"><img src="images/wt-tv-02.jpg" alt="户外颁证·集体婚书" loading="lazy"><figcaption>户外颁证 · 集体婚书</figcaption></figure>
+                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-tv-01.jpg','images/wt-tv-02.jpg','images/wt-tv-03.jpg','images/wt-tv-04.jpg','images/wt-tv-05.png'],2)"><img src="images/wt-tv-03.jpg" alt="传统婚礼仪式近景" loading="lazy"><figcaption>传统婚礼仪式近景</figcaption></figure>
+                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-tv-01.jpg','images/wt-tv-02.jpg','images/wt-tv-03.jpg','images/wt-tv-04.jpg','images/wt-tv-05.png'],3)"><img src="images/wt-tv-04.jpg" alt="中式红毯入场" loading="lazy"><figcaption>中式红毯入场</figcaption></figure>
+            <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-tv-01.jpg','images/wt-tv-02.jpg','images/wt-tv-03.jpg','images/wt-tv-04.jpg','images/wt-tv-05.png'],4)"><img src="images/wt-tv-05.png" alt="主持稿·文明新风问答赛" loading="lazy"><figcaption>主持稿 · 文明新风问答赛</figcaption></figure>
+                    </div>
                 </div>
             </div>
 
@@ -1855,7 +1934,7 @@
 <!-- WORKS -->
 <section id="works">
     <div class="section-label">Works</div>
-    <h2 class="section-title">代表作品</h2>
+    <h2 class="section-title">纪录片代表作品</h2>
     <div class="divider"></div>
     <div class="works-featured">
         <div class="work-doc-card">
@@ -2209,17 +2288,29 @@
 
     // Lightbox
     const certImages = Array.from(document.querySelectorAll('.cert-item')).map(el => el.dataset.src);
+    let lbImages = certImages.slice();
     let currentIdx = 0;
 
-    window.openLightbox = function(idx) {
-        currentIdx = idx;
+    function showLightbox() {
         const lb = document.getElementById('lightbox');
         const img = document.getElementById('lightbox-img');
-        img.src = certImages[idx];
-        document.getElementById('lightbox-counter').textContent = (idx + 1) + ' / ' + certImages.length;
+        img.src = lbImages[currentIdx];
+        document.getElementById('lightbox-counter').textContent = (currentIdx + 1) + ' / ' + lbImages.length;
         lb.style.display = 'flex';
         requestAnimationFrame(() => lb.classList.add('active'));
         document.body.style.overflow = 'hidden';
+    }
+
+    window.openLightbox = function(idx) {
+        lbImages = certImages;
+        currentIdx = idx;
+        showLightbox();
+    };
+
+    window.openWorkLightbox = function(images, idx) {
+        lbImages = images;
+        currentIdx = idx;
+        showLightbox();
     };
 
     window.closeLightbox = function(e) {
@@ -2230,9 +2321,9 @@
     };
 
     window.navigateLightbox = function(dir) {
-        currentIdx = (currentIdx + dir + certImages.length) % certImages.length;
-        document.getElementById('lightbox-img').src = certImages[currentIdx];
-        document.getElementById('lightbox-counter').textContent = (currentIdx + 1) + ' / ' + certImages.length;
+        currentIdx = (currentIdx + dir + lbImages.length) % lbImages.length;
+        document.getElementById('lightbox-img').src = lbImages[currentIdx];
+        document.getElementById('lightbox-counter').textContent = (currentIdx + 1) + ' / ' + lbImages.length;
     };
 
     document.addEventListener('keydown', function(e) {
