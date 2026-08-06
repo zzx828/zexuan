@@ -4,9 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>赵泽玄 ZhaoZexuan — 新闻学 · 纪录片 · 影像创作</title>
+    <meta name="description" content="赵泽玄，2026届新闻学本科，纪录片/微电影创作者与商业直播技术统筹。服务夏小夏、峰峰疯了等百万粉丝IP，精通索尼FX3/FX6、达芬奇调色，作品获多项全国性奖项。">
+    <meta name="keywords" content="赵泽玄,纪录片,微电影,商业直播,达芬奇调色,摄影摄像,MCN,新闻学,短视频">
+    <meta name="author" content="赵泽玄">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="赵泽玄 ZhaoZexuan — 新闻学 · 纪录片 · 影像创作">
+    <meta property="og:description" content="用镜头叙事，以纪录片见证。融合传统新闻素养与 AI 工具，探索影像创作边界。">
+    <meta property="og:image" content="https://zzx828.github.io/zexuan/images-webp/hero-bg.webp">
+    <meta property="og:url" content="https://zzx828.github.io/zexuan/">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" href="images/hero-bg.jpg" as="image" fetchpriority="high">
+    <link rel="preload" href="images-webp/hero-bg.webp" as="image" type="image/webp" fetchpriority="high">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -103,6 +114,27 @@
             font-weight:400;
         }
         nav a:hover, nav a.active { color:var(--accent); }
+        .nav-toggle {
+            display:none;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            gap:5px;
+            width:42px;
+            height:42px;
+            background:none;
+            border:0;
+            cursor:pointer;
+            z-index:102;
+        }
+        .nav-toggle span {
+            display:block;
+            width:22px;
+            height:2px;
+            background:var(--text-muted);
+            border-radius:2px;
+            transition:transform .3s, opacity .3s;
+        }
 
         /* ====== HERO ====== */
         .hero {
@@ -211,7 +243,7 @@
         }
 
         /* ====== SECTIONS ====== */
-        section { padding:120px 80px; }
+        section { padding:120px 80px; scroll-margin-top:90px; }
         .section-label {
             font-size:.7rem;
             letter-spacing:.2em;
@@ -750,6 +782,11 @@
             filter:saturate(.9) brightness(.92);
         }
         .wt-thumb:hover img { transform:scale(1.06); filter:saturate(1) brightness(1); }
+        .wt-thumb:focus-visible,
+        .cert-item:focus-visible {
+            outline:2px solid var(--accent);
+            outline-offset:2px;
+        }
         .wt-thumb figcaption {
             position:absolute;
             left:0; right:0; bottom:0;
@@ -1242,6 +1279,11 @@
             font-size:.9rem;
             color:var(--text);
         }
+        .contact-method-value a {
+            color:inherit;
+            text-decoration:none;
+        }
+        .contact-method-value a:hover { color:var(--accent); }
         .contact-cta {
             display:inline-flex;
             align-items:center;
@@ -1438,7 +1480,35 @@
         @media (max-width:768px) {
             section { padding:80px 24px; }
             nav { padding:0 24px; }
-            nav ul { display:none; }
+            .nav-toggle { display:flex; }
+            nav ul {
+                display:flex;
+                flex-direction:column;
+                position:fixed;
+                top:72px;
+                left:0;
+                right:0;
+                gap:4px;
+                margin:0;
+                padding:10px 24px 20px;
+                background:rgba(10,10,10,.97);
+                backdrop-filter:blur(20px);
+                border-bottom:1px solid var(--border);
+                box-shadow:0 24px 40px rgba(0,0,0,.45);
+                transform:translateY(-10px);
+                opacity:0;
+                pointer-events:none;
+                transition:opacity .3s, transform .3s;
+            }
+            nav ul.open {
+                transform:none;
+                opacity:1;
+                pointer-events:auto;
+            }
+            nav ul a { display:block; padding:11px 0; font-size:.95rem; letter-spacing:.1em; }
+            nav.open .nav-toggle span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+            nav.open .nav-toggle span:nth-child(2) { opacity:0; }
+            nav.open .nav-toggle span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
             .hero { padding:0 24px 60px; }
             .hero-scroll { display:none; }
             .about-grid { grid-template-columns:1fr; gap:48px; }
@@ -1630,7 +1700,10 @@
 <!-- NAV -->
 <nav id="nav">
     <a href="#home" class="nav-logo">Zhao Zexuan <span>新闻学</span></a>
-    <ul>
+    <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+    </button>
+    <ul id="navMenu">
         <li><a href="#about">关于我</a></li>
         <li><a href="#capabilities">我能做什么</a></li>
         <li><a href="#projects">工作与项目</a></li>
@@ -1673,10 +1746,10 @@
         <div class="about-left reveal">
             <div class="about-photo-wrap">
                 <div class="about-photo-grid">
-                    <picture><source srcset="images-webp/portrait-1.webp" type="image/webp"><img src="images/portrait-1.jpg" alt="赵泽玄" class="about-portrait"></picture>
-                    <picture><source srcset="images-webp/portrait-2.webp" type="image/webp"><img src="images/portrait-2.jpg" alt="赵泽玄" class="about-portrait"></picture>
-                    <picture><source srcset="images-webp/portrait-3.webp" type="image/webp"><img src="images/portrait-3.jpg" alt="赵泽玄" class="about-portrait"></picture>
-                    <picture><source srcset="images-webp/portrait-4.webp" type="image/webp"><img src="images/portrait-4.jpg" alt="赵泽玄" class="about-portrait"></picture>
+                    <picture><source srcset="images-webp/portrait-1.webp" type="image/webp"><img src="images/portrait-1.jpg" alt="赵泽玄" class="about-portrait" loading="lazy"></picture>
+                    <picture><source srcset="images-webp/portrait-2.webp" type="image/webp"><img src="images/portrait-2.jpg" alt="赵泽玄" class="about-portrait" loading="lazy"></picture>
+                    <picture><source srcset="images-webp/portrait-3.webp" type="image/webp"><img src="images/portrait-3.jpg" alt="赵泽玄" class="about-portrait" loading="lazy"></picture>
+                    <picture><source srcset="images-webp/portrait-4.webp" type="image/webp"><img src="images/portrait-4.jpg" alt="赵泽玄" class="about-portrait" loading="lazy"></picture>
                 </div>
             </div>
             <div class="stat-row">
@@ -1776,7 +1849,7 @@
             <!-- Project 1 -->
             <div class="proj-card reveal">
                 <div class="proj-cover">
-                    <picture><source srcset="images-webp/event-production.webp" type="image/webp"><img src="images/event-production.jpg" alt="呀呀叮咚2026跨年夜活动"></picture>
+                    <picture><source srcset="images-webp/event-production.webp" type="image/webp"><img src="images/event-production.jpg" alt="呀呀叮咚2026跨年夜活动" loading="lazy"></picture>
                     <div class="proj-cover-overlay">
                         <span class="proj-year">2025</span>
                     </div>
@@ -1799,7 +1872,7 @@
             <!-- Project 2 -->
             <div class="proj-card reveal">
                 <div class="proj-cover">
-                    <picture><source srcset="images-webp/work-live.webp" type="image/webp"><img src="images/work-live.jpg" alt="峰峰疯了户外直播活动"></picture>
+                    <picture><source srcset="images-webp/work-live.webp" type="image/webp"><img src="images/work-live.jpg" alt="峰峰疯了户外直播活动" loading="lazy"></picture>
                     <div class="proj-cover-overlay">
                         <span class="proj-year">2026</span>
                     </div>
@@ -1822,7 +1895,7 @@
             <!-- Project 3 -->
             <div class="proj-card reveal">
                 <div class="proj-cover">
-                    <img src="images/work-xiaxia-live.jpg" alt="夏小夏造梦音乐会直播">
+                <picture><source srcset="images-webp/work-xiaxia-live.webp" type="image/webp"><img src="images/work-xiaxia-live.jpg" alt="夏小夏造梦音乐会直播" loading="lazy"></picture>
                     <div class="proj-cover-overlay">
                         <span class="proj-year">2025</span>
                     </div>
@@ -1845,7 +1918,7 @@
             <!-- Project 4 -->
             <div class="proj-card reveal">
                 <div class="proj-cover">
-                    <picture><source srcset="images-webp/work-doc.webp" type="image/webp"><img src="images/work-doc.jpg" alt="我为青山微纪录片"></picture>
+                    <picture><source srcset="images-webp/work-doc.webp" type="image/webp"><img src="images/work-doc.jpg" alt="我为青山微纪录片" loading="lazy"></picture>
                     <div class="proj-cover-overlay">
                         <span class="proj-year">2024</span>
                         <span class="proj-badge">🏆 全国三等奖</span>
@@ -1869,7 +1942,7 @@
             <!-- Project 5 -->
             <div class="proj-card reveal">
                 <div class="proj-cover">
-                    <picture><source srcset="images-webp/work-video.webp" type="image/webp"><img src="images/work-video.jpg" alt="第八届全国微电影大赛"></picture>
+                    <picture><source srcset="images-webp/work-video.webp" type="image/webp"><img src="images/work-video.jpg" alt="第八届全国微电影大赛" loading="lazy"></picture>
                     <div class="proj-cover-overlay">
                         <span class="proj-year">2024</span>
                         <span class="proj-badge">🏆 全国二等奖</span>
@@ -1893,7 +1966,7 @@
             <!-- Project 6 -->
             <div class="proj-card reveal">
                 <div class="proj-cover">
-                    <picture><source srcset="images-webp/work-photo.webp" type="image/webp"><img src="images/work-photo.jpg" alt="融媒体中心"></picture>
+                    <picture><source srcset="images-webp/work-photo.webp" type="image/webp"><img src="images/work-photo.jpg" alt="融媒体中心" loading="lazy"></picture>
                     <div class="proj-cover-overlay">
                         <span class="proj-year">2022 – 2023</span>
                     </div>
@@ -1931,15 +2004,15 @@
                     <div class="wt-tags"><span>百万粉丝账号运营</span><span>短视频拍摄</span><span>账号孵化</span><span>素人起号</span></div>
                     <div class="wt-gallery-label">现场工作实拍</div>
                     <div class="wt-gallery">
-                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg'],0)"><img src="images/wt-cam-01.jpg" alt="实时监视器监看" loading="lazy"><figcaption>实时监视器监看</figcaption></figure>
-                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg'],1)"><img src="images/wt-cam-02.jpg" alt="影棚布光·古筝录制" loading="lazy"><figcaption>影棚布光 · 古筝录制</figcaption></figure>
-                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg'],2)"><img src="images/wt-cam-03.jpg" alt="抖音直播控台界面" loading="lazy"><figcaption>抖音直播控台界面</figcaption></figure>
-                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg'],3)"><img src="images/wt-cam-04.jpg" alt="索尼FX系列机位操作" loading="lazy"><figcaption>索尼 FX 机位操作</figcaption></figure>
-                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg'],4)"><img src="images/wt-cam-05.jpg" alt="舞台烟雾表演者跟拍" loading="lazy"><figcaption>舞台烟雾 · 表演跟拍</figcaption></figure>
-                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg'],5)"><img src="images/work-xiaxia-live.jpg" alt="多机位现场录制" loading="lazy"><figcaption>多机位现场录制</figcaption></figure>
-                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg'],6)"><img src="images/wt-cam-07.jpg" alt="影视灯光设备阵列" loading="lazy"><figcaption>影视灯光设备阵列</figcaption></figure>
-                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg'],7)"><img src="images/wt-cam-08.jpg" alt="演播室机位调度" loading="lazy"><figcaption>演播室机位调度</figcaption></figure>
-            <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg'],8)"><img src="images/wt-cam-09.jpg" alt="导播控台·现场调度" loading="lazy"><figcaption>导播控台 · 现场调度</figcaption></figure>
+                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg'],0)"><picture><source srcset="images-webp/wt-cam-01.webp" type="image/webp"><img src="images/wt-cam-01.jpg" alt="实时监视器监看" loading="lazy"></picture><figcaption>实时监视器监看</figcaption></figure>
+                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg'],1)"><picture><source srcset="images-webp/wt-cam-02.webp" type="image/webp"><img src="images/wt-cam-02.jpg" alt="影棚布光·古筝录制" loading="lazy"></picture><figcaption>影棚布光 · 古筝录制</figcaption></figure>
+                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg'],2)"><picture><source srcset="images-webp/wt-cam-03.webp" type="image/webp"><img src="images/wt-cam-03.jpg" alt="抖音直播控台界面" loading="lazy"></picture><figcaption>抖音直播控台界面</figcaption></figure>
+                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg'],3)"><picture><source srcset="images-webp/wt-cam-04.webp" type="image/webp"><img src="images/wt-cam-04.jpg" alt="索尼FX系列机位操作" loading="lazy"></picture><figcaption>索尼 FX 机位操作</figcaption></figure>
+                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg'],4)"><picture><source srcset="images-webp/wt-cam-05.webp" type="image/webp"><img src="images/wt-cam-05.jpg" alt="舞台烟雾表演者跟拍" loading="lazy"></picture><figcaption>舞台烟雾 · 表演跟拍</figcaption></figure>
+                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg'],5)"><picture><source srcset="images-webp/work-xiaxia-live.webp" type="image/webp"><img src="images/work-xiaxia-live.jpg" alt="多机位现场录制" loading="lazy"></picture><figcaption>多机位现场录制</figcaption></figure>
+                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg'],6)"><picture><source srcset="images-webp/wt-cam-07.webp" type="image/webp"><img src="images/wt-cam-07.jpg" alt="影视灯光设备阵列" loading="lazy"></picture><figcaption>影视灯光设备阵列</figcaption></figure>
+                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg'],7)"><picture><source srcset="images-webp/wt-cam-08.webp" type="image/webp"><img src="images/wt-cam-08.jpg" alt="演播室机位调度" loading="lazy"></picture><figcaption>演播室机位调度</figcaption></figure>
+            <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg'],8)"><picture><source srcset="images-webp/wt-cam-09.webp" type="image/webp"><img src="images/wt-cam-09.jpg" alt="导播控台·现场调度" loading="lazy"></picture><figcaption>导播控台 · 现场调度</figcaption></figure>
                     </div>
                 </div>
             </div>
@@ -1954,11 +2027,11 @@
                     <div class="wt-tags"><span>活动统筹</span><span>新闻摄影</span><span>主持稿撰写</span><span>策划执笔</span><span>12场省内活动</span><span>300+人次管理</span></div>
                     <div class="wt-gallery-label">现场工作实拍</div>
                     <div class="wt-gallery">
-                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-tv-01.jpg','images/wt-tv-02.jpg','images/wt-tv-03.jpg','images/wt-tv-04.jpg','images/wt-tv-05.png'],0)"><img src="images/wt-tv-01.jpg" alt="定制黄酒·活动伴手礼" loading="lazy"><figcaption>定制黄酒 · 活动伴手礼</figcaption></figure>
-                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-tv-01.jpg','images/wt-tv-02.jpg','images/wt-tv-03.jpg','images/wt-tv-04.jpg','images/wt-tv-05.png'],1)"><img src="images/wt-tv-02.jpg" alt="户外颁证·集体婚书" loading="lazy"><figcaption>户外颁证 · 集体婚书</figcaption></figure>
-                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-tv-01.jpg','images/wt-tv-02.jpg','images/wt-tv-03.jpg','images/wt-tv-04.jpg','images/wt-tv-05.png'],2)"><img src="images/wt-tv-03.jpg" alt="传统婚礼仪式近景" loading="lazy"><figcaption>传统婚礼仪式近景</figcaption></figure>
-                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-tv-01.jpg','images/wt-tv-02.jpg','images/wt-tv-03.jpg','images/wt-tv-04.jpg','images/wt-tv-05.png'],3)"><img src="images/wt-tv-04.jpg" alt="中式红毯入场" loading="lazy"><figcaption>中式红毯入场</figcaption></figure>
-            <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-tv-01.jpg','images/wt-tv-02.jpg','images/wt-tv-03.jpg','images/wt-tv-04.jpg','images/wt-tv-05.png'],4)"><img src="images/wt-tv-05.png" alt="主持稿·文明新风问答赛" loading="lazy"><figcaption>主持稿 · 文明新风问答赛</figcaption></figure>
+                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-tv-01.jpg','images/wt-tv-02.jpg','images/wt-tv-03.jpg','images/wt-tv-04.jpg','images/wt-tv-05.png'],0)"><picture><source srcset="images-webp/wt-tv-01.webp" type="image/webp"><img src="images/wt-tv-01.jpg" alt="定制黄酒·活动伴手礼" loading="lazy"></picture><figcaption>定制黄酒 · 活动伴手礼</figcaption></figure>
+                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-tv-01.jpg','images/wt-tv-02.jpg','images/wt-tv-03.jpg','images/wt-tv-04.jpg','images/wt-tv-05.png'],1)"><picture><source srcset="images-webp/wt-tv-02.webp" type="image/webp"><img src="images/wt-tv-02.jpg" alt="户外颁证·集体婚书" loading="lazy"></picture><figcaption>户外颁证 · 集体婚书</figcaption></figure>
+                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-tv-01.jpg','images/wt-tv-02.jpg','images/wt-tv-03.jpg','images/wt-tv-04.jpg','images/wt-tv-05.png'],2)"><picture><source srcset="images-webp/wt-tv-03.webp" type="image/webp"><img src="images/wt-tv-03.jpg" alt="传统婚礼仪式近景" loading="lazy"></picture><figcaption>传统婚礼仪式近景</figcaption></figure>
+                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-tv-01.jpg','images/wt-tv-02.jpg','images/wt-tv-03.jpg','images/wt-tv-04.jpg','images/wt-tv-05.png'],3)"><picture><source srcset="images-webp/wt-tv-04.webp" type="image/webp"><img src="images/wt-tv-04.jpg" alt="中式红毯入场" loading="lazy"></picture><figcaption>中式红毯入场</figcaption></figure>
+            <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-tv-01.jpg','images/wt-tv-02.jpg','images/wt-tv-03.jpg','images/wt-tv-04.jpg','images/wt-tv-05.png'],4)"><picture><source srcset="images-webp/wt-tv-05.webp" type="image/webp"><img src="images/wt-tv-05.png" alt="主持稿·文明新风问答赛" loading="lazy"></picture><figcaption>主持稿 · 文明新风问答赛</figcaption></figure>
                     </div>
                 </div>
             </div>
@@ -1994,7 +2067,7 @@
     <div class="divider"></div>
     <div class="works-featured">
         <div class="work-doc-card">
-            <picture><source srcset="images-webp/work-doc.webp" type="image/webp"><img class="work-doc-img" src="images/work-doc.jpg" alt="我为青山微纪录片"></picture>
+                <picture><source srcset="images-webp/work-doc.webp" type="image/webp"><img class="work-doc-img" src="images/work-doc.jpg" alt="我为青山微纪录片" loading="lazy"></picture>
             <div class="work-doc-overlay">
                 <div class="work-doc-meta">
                     <span class="work-doc-type">🎬 Documentary</span>
@@ -2014,7 +2087,7 @@
             </div>
         </div>
         <div class="work-doc-card work-doc-card-secondary">
-            <picture><source srcset="images-webp/work-jindu.webp" type="image/webp"><img class="work-doc-img" src="images/work-jindu.jpg" alt="少年的瘾"></picture>
+                <picture><source srcset="images-webp/work-jindu.webp" type="image/webp"><img class="work-doc-img" src="images/work-jindu.jpg" alt="少年的瘾" loading="lazy"></picture>
             <div class="work-doc-overlay">
                 <div class="work-doc-meta">
                     <span class="work-doc-type">🎬 Anti-Drug Film</span>
@@ -2043,7 +2116,7 @@
     <div class="davinci-grid">
         <div class="davinci-tile">
             <a href="https://v.douyin.com/NmTZCaSu3c0/" target="_blank">
-                <picture><source srcset="images-webp/work-davinci-doc.webp" type="image/webp"><img src="images/work-davinci-doc.jpg" alt="达芬奇调色"></picture>
+                <picture><source srcset="images-webp/work-davinci-doc.webp" type="image/webp"><img src="images/work-davinci-doc.jpg" alt="达芬奇调色" loading="lazy"></picture>
             </a>
             <a class="davinci-btn" href="https://v.douyin.com/NmTZCaSu3c0/" target="_blank">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43V8.62a8.16 8.16 0 0 0 4.77 1.52V6.69h-1.84z"/></svg>
@@ -2052,7 +2125,7 @@
         </div>
         <div class="davinci-tile">
             <a href="https://v.douyin.com/E-l_8ZVIYb0/" target="_blank">
-                <picture><source srcset="images-webp/work-davinci-zhoushan.webp" type="image/webp"><img src="images/work-davinci-zhoushan.jpg" alt="达芬奇调色"></picture>
+                <picture><source srcset="images-webp/work-davinci-zhoushan.webp" type="image/webp"><img src="images/work-davinci-zhoushan.jpg" alt="达芬奇调色" loading="lazy"></picture>
             </a>
             <a class="davinci-btn" href="https://v.douyin.com/E-l_8ZVIYb0/" target="_blank">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43V8.62a8.16 8.16 0 0 0 4.77 1.52V6.69h-1.84z"/></svg>
@@ -2135,10 +2208,10 @@
         </a>
     </div>
     <div class="douyin-footer">
-        <a class="douyin-portal-link" href="https://www.douyin.com/user/MS4wLjABAAAA" target="_blank">
+        <div class="douyin-portal-link">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.59a8.16 8.16 0 0 0 4.77 1.52V6.81a4.86 4.86 0 0 1-1-.12z"/></svg>
             更多作品，持续更新中 →
-        </a>
+        </div>
     </div>
 </section>
 
@@ -2293,7 +2366,7 @@
         <div class="contact-method">
             <div class="contact-method-icon">📱</div>
             <div class="contact-method-label">Phone</div>
-            <div class="contact-method-value">13647056173</div>
+            <div class="contact-method-value"><a href="tel:13647056173">13647056173</a></div>
         </div>
         <div class="contact-method">
             <div class="contact-method-icon">🔗</div>
@@ -2329,18 +2402,46 @@
     const cd = document.getElementById('cd');
     const cr = document.getElementById('cr');
     let mx = 0, my = 0, rx = 0, ry = 0;
+    let cursorScale = 1;
     document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
     function animateCursor() {
         rx += (mx - rx) * 0.12;
         ry += (my - ry) * 0.12;
         cd.style.transform = `translate(${mx - 3}px, ${my - 3}px)`;
-        cr.style.transform = `translate(${rx - 16}px, ${ry - 16}px)`;
+        cr.style.transform = `translate(${rx - 16}px, ${ry - 16}px) scale(${cursorScale})`;
         requestAnimationFrame(animateCursor);
     }
     animateCursor();
     document.querySelectorAll('a, button, .work-item, .skill-item, .award-item, .proj-card').forEach(el => {
-        el.addEventListener('mouseenter', () => cr.style.transform += ' scale(1.5)');
-        el.addEventListener('mouseleave', () => cr.style.transform = cr.style.transform.replace(' scale(1.5)', ''));
+        el.addEventListener('mouseenter', () => { cursorScale = 1.5; });
+        el.addEventListener('mouseleave', () => { cursorScale = 1; });
+    });
+
+    // Mobile nav toggle
+    const navToggle = document.getElementById('navToggle');
+    const navMenu = document.getElementById('navMenu');
+    function setMenu(open) {
+        navMenu.classList.toggle('open', open);
+        nav.classList.toggle('open', open);
+        navToggle.setAttribute('aria-expanded', String(open));
+        navToggle.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+    }
+    if (navToggle && navMenu) {
+        navToggle.addEventListener('click', () => setMenu(!navMenu.classList.contains('open')));
+        navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+    }
+
+    // Keyboard access for lightbox triggers
+    document.querySelectorAll('.wt-thumb, .cert-item').forEach(el => {
+        if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+        if (!el.hasAttribute('role')) el.setAttribute('role', 'button');
+        el.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                el.click();
+            }
+        });
     });
 
     // Nav scroll
