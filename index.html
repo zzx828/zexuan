@@ -1269,15 +1269,16 @@
         .contact-method:hover { background:var(--surface2); }
         .contact-method-icon { font-size:1.6rem; margin-bottom:12px; }
         .contact-method-label {
-            font-size:.65rem;
-            letter-spacing:.15em;
-            text-transform:uppercase;
-            color:var(--text-muted);
+            font-size:.9rem;
+            letter-spacing:.1em;
+            color:var(--text);
+            font-weight:600;
             margin-bottom:8px;
         }
         .contact-method-value {
-            font-size:.9rem;
+            font-size:1.05rem;
             color:var(--text);
+            word-break:break-all;
         }
         .contact-method-value a {
             color:inherit;
@@ -1419,19 +1420,22 @@
         .resume-btn {
             display:inline-flex;
             align-items:center;
-            gap:8px;
-            padding:14px 32px;
-            border:1px solid var(--border);
+            gap:10px;
+            padding:18px 44px;
+            border:1px solid rgba(201,169,110,.4);
             border-radius:40px;
-            font-size:1.1rem;
-            color:var(--text-muted);
+            font-size:1.15rem;
+            color:var(--text);
+            background:rgba(201,169,110,.08);
             text-decoration:none;
             transition:all .3s;
         }
         .resume-btn:hover {
             border-color:var(--accent);
-            color:var(--accent);
+            color:#0a0a0a;
+            background:var(--accent);
             transform:translateY(-2px);
+            box-shadow:0 8px 30px rgba(201,169,110,.25);
         }
 
         /* ====== FOOTER ====== */
@@ -1530,6 +1534,8 @@
             .work-overlay { opacity:1; }
             .contact-methods { flex-direction:column; align-items:center; }
             .contact-method { max-width:100%; width:100%; }
+            .resume-download { flex-direction:column; align-items:stretch; }
+            .resume-btn { width:100%; justify-content:center; }
             footer { flex-direction:column; gap:12px; text-align:center; padding:32px 24px; }
         }
         /* Personal Photos */
@@ -2360,18 +2366,18 @@
     <div class="contact-methods">
         <div class="contact-method">
             <div class="contact-method-icon">📧</div>
-            <div class="contact-method-label">Email</div>
-            <div class="contact-method-value">zy698367@163.com</div>
+            <div class="contact-method-label">邮箱</div>
+            <div class="contact-method-value"><a href="mailto:zy698367@163.com">zy698367@163.com</a></div>
         </div>
         <div class="contact-method">
             <div class="contact-method-icon">📱</div>
-            <div class="contact-method-label">Phone</div>
+            <div class="contact-method-label">电话</div>
             <div class="contact-method-value"><a href="tel:13647056173">13647056173</a></div>
         </div>
         <div class="contact-method">
             <div class="contact-method-icon">🔗</div>
-            <div class="contact-method-label">Portfolio</div>
-            <div class="contact-method-value">xinpianchang.com/u14525248</div>
+            <div class="contact-method-label">作品主页</div>
+            <div class="contact-method-value"><a href="https://www.xinpianchang.com/u14525248" target="_blank">xinpianchang.com/u14525248</a></div>
         </div>
     </div>
     <a class="contact-cta" href="mailto:zy698367@163.com">
@@ -2380,10 +2386,10 @@
     </a>
     <div class="resume-download">
         <a href="zhaozexuan-resume-2026.docx" target="_blank" class="resume-btn">
-            <span>📄</span> 下载简历原件
+            <span>📄</span> 点击下载简历原件
         </a>
         <a href="https://www.xinpianchang.com/u14525248" target="_blank" class="resume-btn">
-            <span>🎬</span> 新片场主页
+            <span>🎬</span> 点击进入新片场主页
         </a>
     </div>
 </section>
