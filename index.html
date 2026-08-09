@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
@@ -1438,6 +1438,80 @@
             box-shadow:0 8px 30px rgba(201,169,110,.25);
         }
 
+
+        /* ====== AI CREDITS ====== */
+        .credits {
+            padding:36px 80px 28px;
+            text-align:center;
+        }
+        .credits-line {
+            display:inline-flex;
+            align-items:center;
+            gap:14px;
+            padding:14px 36px;
+            border-top:1px solid var(--border);
+            border-bottom:1px solid var(--border);
+            color:var(--text-muted);
+        }
+        .credits-icon { display:inline-flex; align-items:center; line-height:1; }
+        .credits-icon svg { width:28px; height:28px; display:block; }
+        .credits-text {
+            font-size:.85rem;
+            letter-spacing:.06em;
+            color:var(--text-muted);
+        }
+        .credits-text em { color:var(--accent); font-weight:600; }
+        @media (max-width:768px) {
+            .credits { padding:28px 24px 22px; }
+            .credits-line { gap:10px; padding:12px 20px; }
+            .credits-text { font-size:.75rem; }
+        }
+
+        /* ====== MICRO-INTERACTIONS ====== */
+        /* link underline animation */
+        nav a, .contact-method-value a {
+            position:relative;
+        }
+        nav a::after, .contact-method-value a::after {
+            content:'';
+            position:absolute;
+            left:50%;
+            bottom:-5px;
+            width:100%;
+            height:1px;
+            background:var(--accent);
+            transform:translateX(-50%) scaleX(0);
+            transform-origin:center;
+            transition:transform .35s cubic-bezier(.22,1,.36,1);
+        }
+        nav a:hover::after, nav a.active::after,
+        .contact-method-value a:hover::after {
+            transform:translateX(-50%) scaleX(1);
+        }
+        /* 3D tilt cards */
+        .proj-card, .cap-card, .work-doc-card {
+            will-change:transform;
+        }
+        /* image hover: micro-zoom + title slide-in */
+        .proj-cover-overlay {
+            transition:transform .45s cubic-bezier(.22,1,.36,1), opacity .45s;
+        }
+        .proj-card:hover .proj-cover-overlay {
+            transform:translateY(6px);
+        }
+        .work-doc-overlay {
+            transition:background .5s;
+        }
+        .work-doc-meta, .work-doc-bottom {
+            transition:transform .5s cubic-bezier(.22,1,.36,1);
+        }
+        .work-doc-card:hover .work-doc-meta { transform:translateY(4px); }
+        .work-doc-card:hover .work-doc-bottom { transform:translateY(-4px); }
+        @media (max-width:768px) {
+            .proj-card:hover .proj-cover-overlay,
+            .work-doc-card:hover .work-doc-meta,
+            .work-doc-card:hover .work-doc-bottom { transform:none; }
+        }
         /* ====== FOOTER ====== */
         footer {
             background:var(--bg);
@@ -2358,6 +2432,70 @@
 </section>
 
 
+
+
+<!-- AI CREDITS -->
+<section id="credits" class="credits">
+    <div class="credits-line">
+        <span class="credits-icon credits-icon-codex"><svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Codex</title><path d="M19.503 0H4.496A4.496 4.496 0 000 4.496v15.007A4.496 4.496 0 004.496 24h15.007A4.496 4.496 0 0024 19.503V4.496A4.496 4.496 0 0019.503 0z" fill="#fff"></path><path d="M9.064 3.344a4.578 4.578 0 012.285-.312c1 .115 1.891.54 2.673 1.275.01.01.024.017.037.021a.09.09 0 00.043 0 4.55 4.55 0 013.046.275l.047.022.116.057a4.581 4.581 0 012.188 2.399c.209.51.313 1.041.315 1.595a4.24 4.24 0 01-.134 1.223.123.123 0 00.03.115c.594.607.988 1.33 1.183 2.17.289 1.425-.007 2.71-.887 3.854l-.136.166a4.548 4.548 0 01-2.201 1.388.123.123 0 00-.081.076c-.191.551-.383 1.023-.74 1.494-.9 1.187-2.222 1.846-3.711 1.838-1.187-.006-2.239-.44-3.157-1.302a.107.107 0 00-.105-.024c-.388.125-.78.143-1.204.138a4.441 4.441 0 01-1.945-.466 4.544 4.544 0 01-1.61-1.335c-.152-.202-.303-.392-.414-.617a5.81 5.81 0 01-.37-.961 4.582 4.582 0 01-.014-2.298.124.124 0 00.006-.056.085.085 0 00-.027-.048 4.467 4.467 0 01-1.034-1.651 3.896 3.896 0 01-.251-1.192 5.189 5.189 0 01.141-1.6c.337-1.112.982-1.985 1.933-2.618.212-.141.413-.251.601-.33.215-.089.43-.164.646-.227a.098.098 0 00.065-.066 4.51 4.51 0 01.829-1.615 4.535 4.535 0 011.837-1.388zm3.482 10.565a.637.637 0 000 1.272h3.636a.637.637 0 100-1.272h-3.636zM8.462 9.23a.637.637 0 00-1.106.631l1.272 2.224-1.266 2.136a.636.636 0 101.095.649l1.454-2.455a.636.636 0 00.005-.64L8.462 9.23z" fill="url(#lobe-icons-codex-_R_0_)"></path><defs><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-codex-_R_0_" x1="12" x2="12" y1="3" y2="21"><stop stop-color="#B1A7FF"></stop><stop offset=".5" stop-color="#7A9DFF"></stop><stop offset="1" stop-color="#3941FF"></stop></linearGradient></defs></svg></span>
+        <span class="credits-text">本网站为本人使用 <em>Codex</em> 与 <em>OpenClaw</em> 搭建完成</span>
+        <span class="credits-icon credits-icon-lobster"><svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="lobster-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff4d4d"/>
+      <stop offset="100%" stop-color="#991b1b"/>
+    </linearGradient>
+  </defs>
+  <!-- SMIL, not CSS: Chromium/Safari only run declarative SMIL inside <img>-loaded
+       SVGs, and every app surface loads this file via <img src>. Mirrors the
+       openclaw.ai hero mascot keyframes (float 4s, wiggle 2s, blink 3s, snap 4s). -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" additive="sum"
+      values="0 0; 0 -5; 0 0" keyTimes="0; 0.5; 1" dur="4s" repeatCount="indefinite"
+      calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1"/>
+    <!-- Body -->
+    <path d="M60 10 C30 10 15 35 15 55 C15 75 30 95 45 100 L45 110 L55 110 L55 100 C55 100 60 102 65 100 L65 110 L75 110 L75 100 C90 95 105 75 105 55 C105 35 90 10 60 10Z" fill="url(#lobster-gradient)"/>
+    <!-- Left Claw (hinges on its body-facing edge) -->
+    <path d="M20 45 C5 40 0 50 5 60 C10 70 20 65 25 55 C28 48 25 45 20 45Z" fill="url(#lobster-gradient)">
+      <animateTransform attributeName="transform" type="rotate"
+        values="0 26 53; 0 26 53; -8 26 53; 0 26 53; 0 26 53" keyTimes="0; 0.85; 0.9; 0.95; 1"
+        dur="4s" repeatCount="indefinite"
+        calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1; 0.42 0 0.58 1; 0.42 0 0.58 1"/>
+    </path>
+    <!-- Right Claw (snaps 0.2s after the left) -->
+    <path d="M100 45 C115 40 120 50 115 60 C110 70 100 65 95 55 C92 48 95 45 100 45Z" fill="url(#lobster-gradient)">
+      <animateTransform attributeName="transform" type="rotate"
+        values="0 94 53; 0 94 53; -8 94 53; 0 94 53; 0 94 53" keyTimes="0; 0.85; 0.9; 0.95; 1"
+        dur="4s" begin="0.2s" repeatCount="indefinite"
+        calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1; 0.42 0 0.58 1; 0.42 0 0.58 1"/>
+    </path>
+    <!-- Antenna -->
+    <path d="M45 15 Q35 5 30 8" stroke="#ff4d4d" stroke-width="3" stroke-linecap="round">
+      <animateTransform attributeName="transform" type="rotate"
+        values="0 37.5 11; -3 37.5 11; 3 37.5 11; 0 37.5 11" keyTimes="0; 0.25; 0.75; 1"
+        dur="2s" repeatCount="indefinite"
+        calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1; 0.42 0 0.58 1"/>
+    </path>
+    <path d="M75 15 Q85 5 90 8" stroke="#ff4d4d" stroke-width="3" stroke-linecap="round">
+      <animateTransform attributeName="transform" type="rotate"
+        values="0 82.5 11; -3 82.5 11; 3 82.5 11; 0 82.5 11" keyTimes="0; 0.25; 0.75; 1"
+        dur="2s" repeatCount="indefinite"
+        calcMode="spline" keySplines="0.42 0 0.58 1; 0.42 0 0.58 1; 0.42 0 0.58 1"/>
+    </path>
+    <!-- Eyes -->
+    <circle cx="45" cy="35" r="6" fill="#050810"/>
+    <circle cx="75" cy="35" r="6" fill="#050810"/>
+    <circle cx="46" cy="34" r="2.5" fill="#00e5cc">
+      <animate attributeName="opacity" values="1; 1; 0.3; 1" keyTimes="0; 0.9; 0.95; 1" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="76" cy="34" r="2.5" fill="#00e5cc">
+      <animate attributeName="opacity" values="1; 1; 0.3; 1" keyTimes="0; 0.9; 0.95; 1" dur="3s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</svg></span>
+    </div>
+</section>
+
 <!-- CONTACT -->
 <section id="contact">
     <div class="section-label">Contact</div>
@@ -2385,7 +2523,7 @@
         <span>→</span>
     </a>
     <div class="resume-download">
-        <a href="zhaozexuan-resume-2026.docx" target="_blank" class="resume-btn">
+        <a href="zhaozexuan-resume-2026.pdf" target="_blank" class="resume-btn">
             <span>📄</span> 点击下载简历原件
         </a>
         <a href="https://www.xinpianchang.com/u14525248" target="_blank" class="resume-btn">
@@ -2469,7 +2607,8 @@
     const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry, i) => {
             if (entry.isIntersecting) {
-                setTimeout(() => entry.target.classList.add('visible'), i * 80);
+                const siblings = Array.from(entry.target.parentNode.children).filter(c => c.classList.contains('reveal'));
+                setTimeout(() => entry.target.classList.add('visible'), Math.min(siblings.indexOf(entry.target), 8) * 80);
                 revealObserver.unobserve(entry.target);
             }
         });
@@ -2523,6 +2662,82 @@
         if (e.key === 'ArrowLeft') navigateLightbox(-1);
         if (e.key === 'ArrowRight') navigateLightbox(1);
     });
+
+
+    // Micro-interactions: 3D tilt, count-up
+    (function () {
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const noHover = window.matchMedia('(hover: none)').matches;
+
+        // 3D tilt on cards
+        if (!reduceMotion && !noHover) {
+            document.querySelectorAll('.proj-card, .cap-card, .work-doc-card').forEach((card) => {
+                card.addEventListener('mouseenter', () => { card.style.transition = 'transform .1s linear'; });
+                card.addEventListener('mousemove', (e) => {
+                    const r = card.getBoundingClientRect();
+                    const px = (e.clientX - r.left) / r.width - 0.5;
+                    const py = (e.clientY - r.top) / r.height - 0.5;
+                    card.style.transform =
+                        `perspective(750px) rotateX(${(-py * 10).toFixed(2)}deg) rotateY(${(px * 10).toFixed(2)}deg) translateY(-3px)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transition = 'transform .5s cubic-bezier(.22,1,.36,1), box-shadow .4s, border-color .4s';
+                    card.style.transform = '';
+                    setTimeout(() => { card.style.transition = ''; }, 500);
+                });
+            });
+        }
+
+        // Count-up for stats and project metrics
+        const countUp = (el) => {
+            const html = el.innerHTML;
+            const mh = html.match(/^(\+?-?[\d.]+)/);
+            if (!mh) return;
+            const target = parseFloat(mh[1]);
+            if (!isFinite(target)) return;
+            const token = (el._countToken || 0) + 1;
+            el._countToken = token;
+            if (el._countTimer) { clearTimeout(el._countTimer); el._countTimer = null; }
+            const prefix = mh[1].charAt(0) === '+' ? '+' : '';
+            const number = prefix ? mh[1].slice(1) : mh[1];
+            const decimals = (number.split('.')[1] || '').length;
+            const suffixHtml = html.slice(mh[0].length);
+            const dur = 2400;
+            let start = null;
+            const step = (ts) => {
+                if (el._countToken !== token) return;
+                if (!start) start = ts;
+                const k = Math.min((ts - start) / dur, 1);
+                const eased = 1 - Math.pow(1 - k, 3);
+                const val = target * eased;
+                const text = prefix + (decimals ? val.toFixed(decimals) : Math.round(val)) + suffixHtml;
+                el.innerHTML = text;
+                if (k < 1) {
+                    requestAnimationFrame(step);
+                } else {
+                    el.innerHTML = html;
+                }
+            };
+            requestAnimationFrame(step);
+            el._countTimer = setTimeout(() => {
+                if (el._countToken === token) el.innerHTML = html;
+                el._countTimer = null;
+            }, dur + 150);
+        };
+        const countObs = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    if (!entry.target._countEntered) {
+                        entry.target._countEntered = true;
+                        countUp(entry.target);
+                    }
+                } else {
+                    entry.target._countEntered = false;
+                }
+            });
+        }, { threshold: 0.4 });
+        document.querySelectorAll('.stat-num, .metric-val').forEach((el) => countObs.observe(el));
+    })();
 
     // WebP detection for CSS background images
     (function() {
