@@ -1769,7 +1769,83 @@
                 0 0 0 1px rgba(201,169,110,.15),
                 0 0 30px rgba(201,169,110,.07);
         }
-    </style>
+    
+        /* ====== MOBILE DENSITY (desktop unchanged) ====== */
+        @media (max-width:768px) {
+            section { padding:48px 20px; }
+            .section-label { margin-bottom:8px; }
+            .section-title { font-size:1.7rem; margin-bottom:10px; }
+            .divider { margin-bottom:26px; }
+
+            .hero { height:86vh; min-height:540px; padding:0 20px 44px; }
+            .hero-tag { font-size:.72rem; }
+            .hero-name { font-size:2.6rem; }
+            .hero-sub { font-size:.95rem; }
+            .hero-tags { gap:8px; }
+            .hero-tags span { font-size:.72rem; padding:6px 10px; }
+
+            .about-grid { gap:26px; }
+            .about-quote { font-size:.9rem; line-height:1.75; }
+            .stat-row { gap:10px; }
+            .stat-item { padding:12px 8px; }
+            .stat-num { font-size:1.7rem; }
+            .edu-card { padding:18px; }
+            .edu-card-school { font-size:1.05rem; }
+            .edu-card-degree { font-size:.9rem; }
+            .about-tags span { font-size:.72rem; padding:5px 10px; }
+
+            .cap-grid { grid-template-columns:repeat(2,1fr); gap:10px; }
+            .cap-card { padding:16px 14px 14px; }
+            .cap-num { font-size:1.1rem; margin-bottom:6px; }
+            .cap-title { font-size:.92rem; }
+            .cap-desc { font-size:.74rem; line-height:1.55; margin-top:6px; }
+            .cap-tags { margin-top:8px; gap:4px; }
+            .cap-tags span { font-size:.64rem; padding:3px 7px; }
+
+            .subsection-title { font-size:1.15rem; margin:28px 0 16px; }
+            .projects-grid { gap:16px; }
+            .proj-body { padding:16px 14px; }
+            .proj-company { font-size:.72rem; }
+            .proj-title { font-size:1.15rem; }
+            .proj-desc { font-size:.8rem; line-height:1.65; }
+            .proj-metrics { gap:10px; margin-top:10px; }
+            .metric-val { font-size:1.1rem; }
+            .metric-label { font-size:.62rem; }
+            .proj-tags { gap:5px; margin-top:10px; }
+            .proj-tags span { font-size:.62rem; padding:3px 8px; }
+
+            .work-timeline { padding-left:26px; }
+            .wt-period { font-size:.7rem; }
+            .wt-title { font-size:1.05rem; }
+            .wt-desc { font-size:.8rem; line-height:1.65; }
+            .wt-tags span { font-size:.62rem; padding:3px 8px; }
+            .wt-gallery { gap:6px; }
+            .wt-thumb figcaption { font-size:.58rem; }
+
+            .work-doc-card { border-radius:12px; }
+            .work-doc-type { font-size:.58rem; }
+            .work-doc-badge { font-size:.6rem; padding:3px 9px; }
+            .work-doc-title { font-size:1.55rem; }
+            .xinpianchang-btn { padding:9px 16px; font-size:.64rem; }
+            .davinci-btn { padding:7px 12px; font-size:.64rem; }
+
+            .douyin-item { padding:12px 10px; gap:10px; }
+            .douyin-title { font-size:.9rem; }
+            .douyin-sub { font-size:.68rem; }
+
+            .awards-grid { grid-template-columns:repeat(2,1fr); gap:2px; }
+            .award-item { padding:12px 10px; }
+            .award-rank { font-size:.72rem; }
+            .award-name { font-size:.72rem; }
+            .award-org { font-size:.62rem; }
+
+            .contact-methods { margin-bottom:30px; }
+            .contact-method { padding:20px 16px; }
+            .contact-method-icon { font-size:1.3rem; }
+            .contact-cta { padding:14px 34px; font-size:.78rem; }
+            .resume-btn { padding:14px 24px; font-size:1rem; }
+        }
+</style>
 </head>
 <body>
 
@@ -2084,15 +2160,16 @@
                     <div class="wt-tags"><span>百万粉丝账号运营</span><span>短视频拍摄</span><span>账号孵化</span><span>素人起号</span></div>
                     <div class="wt-gallery-label">现场工作实拍</div>
                     <div class="wt-gallery">
-                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg'],0)"><picture><source srcset="images-webp/wt-cam-01.webp" type="image/webp"><img src="images/wt-cam-01.jpg" alt="实时监视器监看" loading="lazy"></picture><figcaption>实时监视器监看</figcaption></figure>
-                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg'],1)"><picture><source srcset="images-webp/wt-cam-02.webp" type="image/webp"><img src="images/wt-cam-02.jpg" alt="影棚布光·古筝录制" loading="lazy"></picture><figcaption>影棚布光 · 古筝录制</figcaption></figure>
-                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg'],2)"><picture><source srcset="images-webp/wt-cam-03.webp" type="image/webp"><img src="images/wt-cam-03.jpg" alt="抖音直播控台界面" loading="lazy"></picture><figcaption>抖音直播控台界面</figcaption></figure>
-                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg'],3)"><picture><source srcset="images-webp/wt-cam-04.webp" type="image/webp"><img src="images/wt-cam-04.jpg" alt="索尼FX系列机位操作" loading="lazy"></picture><figcaption>索尼 FX 机位操作</figcaption></figure>
-                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg'],4)"><picture><source srcset="images-webp/wt-cam-05.webp" type="image/webp"><img src="images/wt-cam-05.jpg" alt="舞台烟雾表演者跟拍" loading="lazy"></picture><figcaption>舞台烟雾 · 表演跟拍</figcaption></figure>
-                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg'],5)"><picture><source srcset="images-webp/work-xiaxia-live.webp" type="image/webp"><img src="images/work-xiaxia-live.jpg" alt="多机位现场录制" loading="lazy"></picture><figcaption>多机位现场录制</figcaption></figure>
-                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg'],6)"><picture><source srcset="images-webp/wt-cam-07.webp" type="image/webp"><img src="images/wt-cam-07.jpg" alt="影视灯光设备阵列" loading="lazy"></picture><figcaption>影视灯光设备阵列</figcaption></figure>
-                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg'],7)"><picture><source srcset="images-webp/wt-cam-08.webp" type="image/webp"><img src="images/wt-cam-08.jpg" alt="演播室机位调度" loading="lazy"></picture><figcaption>演播室机位调度</figcaption></figure>
-            <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg'],8)"><picture><source srcset="images-webp/wt-cam-09.webp" type="image/webp"><img src="images/wt-cam-09.jpg" alt="导播控台·现场调度" loading="lazy"></picture><figcaption>导播控台 · 现场调度</figcaption></figure>
+                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg','images/wt-cam-10.jpg'],0)"><picture><source srcset="images-webp/wt-cam-01.webp" type="image/webp"><img src="images/wt-cam-01.jpg" alt="实时监视器监看" loading="lazy"></picture><figcaption>实时监视器监看</figcaption></figure>
+                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg','images/wt-cam-10.jpg'],1)"><picture><source srcset="images-webp/wt-cam-02.webp" type="image/webp"><img src="images/wt-cam-02.jpg" alt="影棚布光·古筝录制" loading="lazy"></picture><figcaption>影棚布光 · 古筝录制</figcaption></figure>
+                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg','images/wt-cam-10.jpg'],2)"><picture><source srcset="images-webp/wt-cam-03.webp" type="image/webp"><img src="images/wt-cam-03.jpg" alt="抖音直播控台界面" loading="lazy"></picture><figcaption>抖音直播控台界面</figcaption></figure>
+                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg','images/wt-cam-10.jpg'],3)"><picture><source srcset="images-webp/wt-cam-04.webp" type="image/webp"><img src="images/wt-cam-04.jpg" alt="索尼FX系列机位操作" loading="lazy"></picture><figcaption>索尼 FX 机位操作</figcaption></figure>
+                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg','images/wt-cam-10.jpg'],4)"><picture><source srcset="images-webp/wt-cam-05.webp" type="image/webp"><img src="images/wt-cam-05.jpg" alt="舞台烟雾表演者跟拍" loading="lazy"></picture><figcaption>舞台烟雾 · 表演跟拍</figcaption></figure>
+                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg','images/wt-cam-10.jpg'],5)"><picture><source srcset="images-webp/work-xiaxia-live.webp" type="image/webp"><img src="images/work-xiaxia-live.jpg" alt="多机位现场录制" loading="lazy"></picture><figcaption>多机位现场录制</figcaption></figure>
+                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg','images/wt-cam-10.jpg'],6)"><picture><source srcset="images-webp/wt-cam-07.webp" type="image/webp"><img src="images/wt-cam-07.jpg" alt="影视灯光设备阵列" loading="lazy"></picture><figcaption>影视灯光设备阵列</figcaption></figure>
+                        <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg','images/wt-cam-10.jpg'],7)"><picture><source srcset="images-webp/wt-cam-08.webp" type="image/webp"><img src="images/wt-cam-08.jpg" alt="演播室机位调度" loading="lazy"></picture><figcaption>演播室机位调度</figcaption></figure>
+            <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg','images/wt-cam-10.jpg'],8)"><picture><source srcset="images-webp/wt-cam-09.webp" type="image/webp"><img src="images/wt-cam-09.jpg" alt="导播控台·现场调度" loading="lazy"></picture><figcaption>导播控台 · 现场调度</figcaption></figure>
+            <figure class="wt-thumb" onclick="openWorkLightbox(['images/wt-cam-01.jpg','images/wt-cam-02.jpg','images/wt-cam-03.jpg','images/wt-cam-04.jpg','images/wt-cam-05.jpg','images/work-xiaxia-live.jpg','images/wt-cam-07.jpg','images/wt-cam-08.jpg','images/wt-cam-09.jpg','images/wt-cam-10.jpg'],9)"><picture><source srcset="images-webp/wt-cam-10.webp" type="image/webp"><img src="images/wt-cam-10.jpg" alt="现场拍摄" loading="lazy"></picture><figcaption>现场拍摄</figcaption></figure>
                     </div>
                 </div>
             </div>
