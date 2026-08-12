@@ -245,6 +245,8 @@
 
         /* ====== SECTIONS ====== */
         section { padding:120px 80px; scroll-margin-top:90px; }
+        #about { padding-bottom:64px; }
+        #capabilities { padding-top:64px; }
         .section-label {
             font-size:.7rem;
             letter-spacing:.2em;
@@ -1774,6 +1776,8 @@
         /* ====== MOBILE DENSITY (desktop unchanged) ====== */
         @media (max-width:768px) {
             section { padding:48px 20px; }
+            #about { padding-bottom:26px; }
+            #capabilities { padding-top:26px; }
             .section-label { margin-bottom:8px; }
             .section-title { font-size:1.7rem; margin-bottom:10px; }
             .divider { margin-bottom:26px; }
@@ -2771,7 +2775,8 @@
 
         // Count-up for stats and project metrics
         const countUp = (el) => {
-            const html = el.innerHTML;
+            if (!el._countOriginal) el._countOriginal = el.innerHTML;
+            const html = el._countOriginal;
             const mh = html.match(/^(\+?-?[\d.]+)/);
             if (!mh) return;
             const target = parseFloat(mh[1]);
